@@ -1,0 +1,132 @@
+/* share-sheet：微信原版版式分享面板（2026-10-02 一期）；颜色全走主题 token */
+
+.ss-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.ss-panel {
+  background: var(--ui-surface);
+  border-radius: 32rpx 32rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.ss-handle {
+  width: 68rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: var(--ui-border);
+  margin: 18rpx auto 0;
+}
+
+.ss-grid {
+  display: flex;
+  padding: 36rpx 40rpx 40rpx;
+}
+
+.ss-item {
+  width: 152rpx;
+  margin-right: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ss-item:last-child {
+  margin-right: 0;
+}
+
+.ss-iconbtn {
+  width: 124rpx;
+  height: 124rpx;
+  border-radius: 32rpx;
+  background: var(--ui-skin-coral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.ss-as-btn {
+  margin: 0;
+  padding: 0;
+  border: none;
+  line-height: 1;
+  position: relative;
+}
+
+/* 热区外扩：四向外扩至 ≥88×88rpx（视觉零位移，a11y 任务 C） */
+.ss-as-btn::after {
+  content: '';
+  position: absolute;
+  left: -20rpx;
+  right: -20rpx;
+  top: -17rpx;
+  bottom: -17rpx;
+  border: none;
+}
+
+.ss-ic {
+  width: 54rpx;
+  height: 54rpx;
+  color: var(--ui-primary-strong);
+}
+
+.ss-item-text {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: var(--ui-text);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* 生成中：图标位转圈 + 置灰 */
+.ss-item.is-loading .ss-iconbtn {
+  opacity: 0.55;
+}
+
+.ss-spinner {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 6rpx solid var(--ui-border);
+  border-top-color: var(--ui-primary);
+  animation: ss-spin 0.8s linear infinite;
+}
+
+@keyframes ss-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ss-hover {
+  opacity: 0.85;
+}
+
+.ss-cancel {
+  border-top: 1rpx solid var(--ui-border);
+  padding: 26rpx 0;
+  font-size: 30rpx;
+  color: var(--ui-text);
+  text-align: center;
+}
+
+/* 竖版卡离屏画布（Canvas 2D，540×960 逻辑像素；置于视口内透明层，避免真机离屏导出失败） */
+.ss-canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 540px;
+  height: 960px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}

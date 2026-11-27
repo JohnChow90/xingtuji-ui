@@ -1,0 +1,12 @@
+<view wx:if="{{bs && bs.show}}" class="bs-mask" aria-role="dialog" aria-label="{{bs.title}}" bindtap="onClose">
+  <view class="bs-panel {{bs.show ? 'bs-open' : ''}}" catchtap="noop">
+    <view class="bs-grip" aria-hidden="true"></view>
+    <view class="bs-head">
+      <text class="bs-title">{{bs.title}}</text>
+      <view class="lin-icon icon-close bs-close" hover-class="bs-close-press" aria-role="button" aria-label="关闭" bindtap="onClose"></view>
+    </view>
+    <scroll-view scroll-y class="bs-body" enhanced show-scrollbar="{{false}}">
+      <slot></slot>
+    </scroll-view>
+  </view>
+</view>

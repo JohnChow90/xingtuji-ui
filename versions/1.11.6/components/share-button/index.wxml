@@ -1,0 +1,5 @@
+<!-- share-button：立即分享入口（点击回传 tap，由页面调 utils/share-native.js 直连原生图片分享面板） -->
+<button class="sb-btn sb-{{variant}}" catchtap="onTap" hover-class="sb-hover">
+  <view class="ci ci-share sb-icon"></view>
+  <text>{{text}}</text>
+</button>

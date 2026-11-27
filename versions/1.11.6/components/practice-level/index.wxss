@@ -1,0 +1,160 @@
+/* practice-level 组件样式（P2-1-C 全 token 化：题干视觉重心 / 选项卡片 / 无蓝） */
+.pl-root { padding: 24rpx; }
+
+/* 题目进度：文字 + 细进度条 */
+.pl-progress { margin-bottom: 12rpx; }
+.pl-progress-text { font-size: 24rpx; color: var(--ui-text-2); }
+.pl-progress-track {
+  margin-top: 12rpx;
+  height: 8rpx;
+  background: var(--ui-surface-2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.pl-progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+/* 题干 = 全屏视觉重心（stem 只会是拼音/单字/词语拼音；超长 44rpx 兜底） */
+.pl-stem {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: var(--ui-text);
+  text-align: center;
+  line-height: 1.4;
+  padding: 32rpx 0 40rpx;
+}
+.pl-stem.is-long { font-size: 44rpx; }
+
+.pl-options { display: flex; flex-direction: column; gap: 24rpx; }
+.pl-option {
+  display: flex; align-items: center; gap: 24rpx;
+  padding: 28rpx 30rpx;
+  border-radius: var(--radius-md);
+  background: var(--ui-surface);
+  border: 2rpx solid var(--ui-border);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.pl-option.is-right { background: var(--ui-success-soft); border-color: var(--ui-success); }
+.pl-option.is-wrong { background: var(--ui-danger-soft); border-color: var(--ui-danger); }
+.pl-option-key {
+  width: 52rpx; height: 52rpx; border-radius: 50%;
+  background: var(--ui-skin-coral); color: var(--ui-primary-strong);
+  font-size: 26rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.pl-option-text { font-size: 32rpx; color: var(--ui-text); flex: 1; }
+.pl-option-mark { width: 36rpx; height: 36rpx; color: var(--ui-success); flex-shrink: 0; }
+.pl-option-mark.is-wrong-mark { color: var(--ui-danger); }
+
+/* 解析卡：答对答错跟状态色走 */
+.pl-explain {
+  margin-top: 28rpx; padding: 24rpx;
+  border-radius: var(--radius-md);
+  background: var(--ui-danger-soft);
+}
+.pl-explain-ok { background: var(--ui-success-soft); }
+.pl-explain-title { font-size: 28rpx; font-weight: 600; color: var(--ui-danger); margin-bottom: 8rpx; }
+.pl-explain-ok .pl-explain-title { color: var(--ui-success); }
+.pl-explain-body { font-size: 28rpx; color: var(--ui-text-2); line-height: 1.6; }
+
+/* ===== 飞花令出处卡（2026-10-02）：答题后替换气泡+解析卡，正确句高亮 ===== */
+.pl-origin {
+  margin-top: 24rpx;
+  padding: 24rpx 28rpx;
+  background: #FFFFFF;
+  border: 2rpx solid var(--ui-border);
+  border-radius: var(--radius-md);
+}
+.pl-origin-head { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; font-size: 30rpx; }
+.pl-origin-from { color: var(--ui-text-2); margin-right: 10rpx; }
+.pl-origin-title { font-weight: 600; color: var(--ui-text); }
+.pl-origin-meta { margin-left: 12rpx; font-size: 24rpx; color: var(--ui-text-2); }
+.pl-origin-body { margin-top: 16rpx; }
+.pl-origin-line {
+  font-size: 30rpx;
+  line-height: 1.7;
+  color: var(--ui-text);
+  text-align: center;
+}
+.pl-origin-line.is-answer {
+  color: var(--ui-primary-strong);
+  font-weight: 600;
+  background: var(--ui-skin-coral);
+  border-radius: 8rpx;
+}
+.pl-origin-more { font-size: 24rpx; color: var(--ui-text-3); text-align: center; }
+
+/* 继续按钮：主色渐变（原默认蓝已删） */
+.pl-next {
+  margin-top: 40rpx; color: #FFFFFF; font-size: 32rpx; font-weight: 600;
+  border-radius: var(--radius-full); height: 96rpx; line-height: 96rpx;
+  background: var(--gradient-primary); box-shadow: var(--shadow-btn);
+}
+.pl-next::after { border: none; }
+
+/* 结算页 */
+.pl-sum { text-align: center; padding: 40rpx 0; }
+/* 主星：64rpx 圆底 + 40rpx 线性星（2026-10-02 统一线性图标，与 lesson 庆祝卡同规格；.on 只管颜色） */
+.pl-sum-stars { margin-bottom: 24rpx; display: flex; justify-content: center; gap: 12rpx; }
+.pl-star {
+  width: 64rpx; height: 64rpx; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ui-surface-2);
+}
+.pl-star .lin-icon { width: var(--icon-md); height: var(--icon-md); color: var(--ui-text-3); }
+.pl-star .ci { width: var(--icon-md); height: var(--icon-md); }
+.pl-star.on { background: var(--ui-skin-coral); }
+.pl-star.on .lin-icon { color: var(--ui-primary); }
+.pl-sum-line { font-size: 32rpx; color: var(--ui-text); margin: 8rpx 0; }
+.pl-sum-tip { font-size: 28rpx; color: var(--ui-text-2); margin-top: 16rpx; }
+.pl-sum-best {
+  margin-top: 24rpx;
+  display: inline-flex; align-items: center; gap: 12rpx;
+  background: var(--ui-skin-coral);
+  border-radius: var(--radius-full);
+  padding: 8rpx 24rpx;
+}
+.pl-sum-best-label { font-size: 24rpx; color: var(--ui-text-2); }
+/* 最好成绩小星：24rpx 线性星，不套圆底（外层已是浅色胶囊） */
+.pl-sum-best-stars { display: inline-flex; align-items: center; gap: 6rpx; }
+.pl-best-star { width: var(--icon-xs); height: var(--icon-xs); color: var(--ui-surface-2); }
+.pl-best-star.on { color: var(--ui-gold); }
+
+/* ===== 即时激励动效（2026-10-01）：结算卡光环定位 + keyframes 组件内兜底副本 ===== */
+.pl-sum-stars { position: relative; }
+.pl-sum-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200rpx;
+  height: 200rpx;
+  margin: -100rpx 0 0 -100rpx;
+  border-radius: 50%;
+  border: 6rpx solid var(--ui-primary);
+  opacity: 0;
+  animation-delay: 420ms;
+  pointer-events: none;
+}
+/* 兜底副本：与 app.wxss 同值，保证组件作用域内 keyframes 一定可解析 */
+@keyframes fxCardIn { 0%{transform:scale(.88) translateY(16rpx);opacity:0} 60%{transform:scale(1.02) translateY(0);opacity:1} 100%{transform:scale(1);opacity:1} }
+@keyframes fxStarPop { 0%{transform:scale(0);opacity:0} 60%{transform:scale(1.12);opacity:1} 100%{transform:scale(1);opacity:1} }
+@keyframes fxRing { 0%{transform:scale(.8);opacity:.55} 100%{transform:scale(1.25);opacity:0} }
+@keyframes fxOptPop { 0%{transform:scale(1)} 50%{transform:scale(1.03)} 100%{transform:scale(1)} }
+@keyframes fxOptShake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6rpx)} 40%{transform:translateX(6rpx)} 60%{transform:translateX(-4rpx)} 80%{transform:translateX(4rpx)} }
+
+/* 转发缩略图离屏画布（Canvas 2D，5:4 500×400；置于视口内透明层，避免真机离屏导出失败） */
+.share-thumb-canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 500px;
+  height: 400px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}

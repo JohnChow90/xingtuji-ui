@@ -1,0 +1,38 @@
+<!-- 加桌引导（任务 A）：标题/正文/按钮文案逐字固定，不许改；示意图为静态 CSS 绘制，无动画 -->
+<view class="at-mask" wx:if="{{visible}}" bindtap="onMaskTap">
+  <view class="at-card" catchtap="noop">
+    <view class="at-title">明天还想练？</view>
+    <view class="at-body">把「星图记」添加到「我的小程序」，下次一点就进，不用再找文章。</view>
+
+    <!-- 静态示意图：胶囊按钮 →「添加到我的小程序」菜单（纯 CSS，无动画） -->
+    <view class="at-demo">
+      <view class="at-capsule">
+        <view class="at-cap-dots">
+          <view class="at-cap-dot"></view>
+          <view class="at-cap-dot"></view>
+          <view class="at-cap-dot"></view>
+        </view>
+        <view class="at-cap-divider"></view>
+        <view class="at-cap-circle">
+          <view class="at-cap-circle-inner"></view>
+        </view>
+      </view>
+      <view class="at-arrow"></view>
+      <view class="at-menu">
+        <view class="at-menu-row">
+          <view class="at-menu-ic at-menu-ic-home"></view>
+          <text class="at-menu-txt">回到首页</text>
+        </view>
+        <view class="at-menu-row is-hi">
+          <view class="at-menu-ic at-menu-ic-star"></view>
+          <text class="at-menu-txt">添加到我的小程序</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="at-btns">
+      <button class="at-btn at-btn-weak" hover-class="at-btn-hover-weak" bindtap="onDismiss">以后再说</button>
+      <button class="at-btn at-btn-main" hover-class="at-btn-hover-main" bindtap="onAck">知道了</button>
+    </view>
+  </view>
+</view>

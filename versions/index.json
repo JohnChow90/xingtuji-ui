@@ -5,6 +5,18 @@
   "updatedAt": "2026-11-27",
   "versions": [
     {
+      "version": "1.11.6",
+      "status": "submitted",
+      "path": "versions/1.11.6",
+      "sourceRepository": "JohnChow90/primary-study-assistant",
+      "sourceRef": "1bfacf0",
+      "sourceCommit": "1bfacf0887177abb391e8fe73bd972a64ca68e44",
+      "buildTag": "v-4b260fb",
+      "componentCount": 25,
+      "fileCount": 134,
+      "totalBytes": 763470
+    },
+    {
       "version": "1.11.5",
       "status": "released",
       "path": "versions/1.11.5",

@@ -1,0 +1,27 @@
+/* feedback-panel — 四态浅底（soft 色）+ loading 灰底 */
+.fp{border-radius:var(--ui-radius-md);padding:26rpx 30rpx;box-sizing:border-box;}
+.fp-head{display:flex;align-items:center;gap:14rpx;}
+.fp-head .lin-icon{width:30rpx;height:30rpx;flex-shrink:0;}
+.fp-head .ci{width:30rpx;height:30rpx;flex-shrink:0;}
+.fp-title{font-size:30rpx;font-weight:600;color:var(--ui-text);}
+.fp-text{display:block;font-size:var(--ui-font-body);color:var(--ui-text-2);margin-top:10rpx;line-height:1.55;}
+.fp-rich{display:block;font-size:var(--ui-font-body);color:var(--ui-text-2);margin-top:10rpx;line-height:1.55;}
+/* 类型底色 */
+.fp-correct{background:rgba(191,233,210,0.4);}
+.fp-correct .lin-icon{color:var(--ui-success);}
+.fp-wrong{background:var(--ui-danger-soft);}
+.fp-wrong .lin-icon{color:var(--ui-danger);}
+.fp-hint{background:rgba(186,223,245,0.4);}
+.fp-hint .lin-icon{color:var(--ui-info);}
+.fp-loading{background:rgba(29,26,43,0.05);}
+.fp-loading .fp-title{color:var(--ui-text-2);}
+/* deep 深空变体（11-06 答对氛围条） */
+.fp-deep{background:var(--ui-space);}
+.fp-deep .fp-title{color:var(--ui-text-on-space);}
+.fp-deep .fp-text{color:rgba(248,244,233,0.72);}
+.fp-deep .lin-icon{color:var(--ui-gold);}
+/* spinner */
+.fp-spinner{width:28rpx;height:28rpx;border-radius:50%;border:4rpx solid rgba(29,26,43,0.2);border-top-color:var(--ui-primary);animation:fp-spin 1s linear infinite;flex-shrink:0;}
+@keyframes fp-spin{to{transform:rotate(360deg);}}
+.fp-retry{margin-top:18rpx;}
+@media (prefers-reduced-motion: reduce){.fp-spinner{animation-duration:1.6s;}}

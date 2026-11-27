@@ -1,0 +1,17 @@
+/* adv-entry — 高级探索色块卡（R6 整改 2026-11-19：与探索站 entry-card 同族 2×2） */
+.av{position:relative;border-radius:var(--ui-radius-lg);padding:var(--ui-space-l) var(--ui-space-l) var(--ui-space-m);box-sizing:border-box;min-height:176rpx;display:flex;flex-direction:column;align-items:flex-start;box-shadow:var(--ui-shadow-light);transition:transform var(--ui-dur-fast) var(--ui-ease);}
+.av-press{transform:scale(0.97);}
+.av-mint{background:var(--ui-skin-mint);}
+.av-sky{background:var(--ui-skin-sky);}
+.av-gold{background:var(--ui-skin-gold);}
+.av-coral{background:var(--ui-skin-coral);}
+.av-art{width:72rpx;height:72rpx;border-radius:var(--ui-radius-md);background:rgba(255,253,248,0.85);display:flex;align-items:center;justify-content:center;margin-bottom:var(--ui-space-s);overflow:hidden;}
+.av-art .lin-icon{width:40rpx;height:40rpx;color:var(--ui-primary);}
+.av-clay{width:56rpx;height:56rpx;}
+.av-title{font-size:var(--ui-font-body);font-weight:600;color:var(--ui-text);line-height:1.4;}
+.av-sub{font-size:var(--ui-font-note);color:rgba(29,26,43,0.62);margin-top:2rpx;line-height:1.45;}
+/* 禁用/锁态：降透明，右上角锁 */
+.av-locked{opacity:0.72;}
+.av-lock{position:absolute;top:14rpx;right:14rpx;width:32rpx;height:32rpx;}
+.av-lock .lin-icon{width:26rpx;height:26rpx;color:var(--ui-muted);}
+@media (prefers-reduced-motion: reduce){.av-press{transform:none;}}

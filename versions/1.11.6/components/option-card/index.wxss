@@ -1,0 +1,18 @@
+/* option-card — 五态：颜色+图标双通道，文字一律墨色 */
+.oc{display:flex;align-items:center;gap:22rpx;min-height:96rpx;border-radius:var(--ui-radius-md);border:3rpx solid var(--ui-border);background:var(--ui-surface);padding:22rpx 28rpx;box-sizing:border-box;transition:background var(--ui-dur-fast) var(--ui-ease),border-color var(--ui-dur-fast) var(--ui-ease);}
+.oc-press{transform:scale(0.98);}
+.oc-key{width:48rpx;height:48rpx;border-radius:var(--ui-radius-sm);background:rgba(29,26,43,0.06);display:flex;align-items:center;justify-content:center;font-size:var(--ui-font-aux);font-weight:700;color:var(--ui-text);flex-shrink:0;}
+.oc-text{flex:1;font-size:var(--ui-font-body);color:var(--ui-text);line-height:1.6;}
+.oc-rich{flex:1;font-size:var(--ui-font-body);color:var(--ui-text);line-height:1.6;}
+/* 选中：天蓝底 */
+.oc-selected{background:var(--ui-sky);border-color:rgba(54,113,154,0.5);}
+/* 正确：薄荷底 + 绿圆徽章对勾 */
+.oc-correct{background:rgba(191,233,210,0.5);border-color:rgba(47,125,78,0.45);}
+.oc-badge{width:44rpx;height:44rpx;border-radius:50%;background:var(--ui-success);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.oc-badge .lin-icon{width:24rpx;height:24rpx;color:#FFFFFF;}
+/* 错误：浅红底 + 叉 */
+.oc-wrong{background:var(--ui-danger-soft);border-color:rgba(192,57,43,0.45);}
+.oc-x{width:32rpx;height:32rpx;color:var(--ui-danger);flex-shrink:0;}
+/* 禁用 */
+.oc-disabled{opacity:0.45;}
+@media (prefers-reduced-motion: reduce){.oc-press{transform:none;}.oc{transition:none;}}

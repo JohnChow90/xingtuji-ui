@@ -1,0 +1,187 @@
+/* add-tip 加桌引导弹窗（任务 A）：配色走主题变量（带兜底），示意图纯 CSS 静态绘制 */
+.at-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3000;
+  background: rgba(20, 16, 12, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.at-card {
+  width: 590rpx;
+  background: var(--ui-surface);
+  border-radius: 28rpx;
+  padding: 44rpx 40rpx 36rpx;
+  box-sizing: border-box;
+  box-shadow: 0 20rpx 60rpx rgba(20, 16, 12, 0.25);
+}
+
+.at-title {
+  text-align: center;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: var(--ui-text);
+  line-height: 1.3;
+}
+
+.at-body {
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--ui-text-2);
+  line-height: 1.6;
+}
+
+/* ===== 静态示意图：胶囊 → 菜单 ===== */
+.at-demo {
+  margin: 36rpx auto 8rpx;
+  width: 400rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 微信胶囊按钮示意：••• | ◉ */
+.at-capsule {
+  width: 174rpx;
+  height: 62rpx;
+  border-radius: 62rpx;
+  background: rgba(0, 0, 0, 0.06);
+  border: 2rpx solid var(--ui-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.at-cap-dots {
+  display: flex;
+  align-items: center;
+  gap: 7rpx;
+  margin-right: 20rpx;
+}
+.at-cap-dot {
+  width: 9rpx;
+  height: 9rpx;
+  border-radius: 50%;
+  background: var(--ui-text);
+}
+.at-cap-divider {
+  width: 2rpx;
+  height: 34rpx;
+  background: var(--ui-border);
+  margin-right: 20rpx;
+}
+.at-cap-circle {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--ui-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.at-cap-circle-inner {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--ui-text);
+}
+
+/* 胶囊指向菜单的静态箭头 */
+.at-arrow {
+  width: 0;
+  height: 0;
+  border-left: 14rpx solid transparent;
+  border-right: 14rpx solid transparent;
+  border-top: 16rpx solid var(--ui-border);
+  margin: 10rpx 0 6rpx;
+}
+
+/* 胶囊菜单示意：第二行「添加到我的小程序」高亮 */
+.at-menu {
+  width: 320rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  border: 2rpx solid var(--ui-border);
+  box-shadow: 0 8rpx 24rpx rgba(20, 16, 12, 0.10);
+  overflow: hidden;
+}
+.at-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 22rpx 24rpx;
+}
+.at-menu-row.is-hi {
+  background: var(--ui-skin-coral);
+}
+.at-menu-txt {
+  font-size: 26rpx;
+  color: var(--ui-text);
+}
+.at-menu-row.is-hi .at-menu-txt {
+  font-weight: 700;
+  color: var(--ui-primary-strong);
+}
+/* 「回到首页」小图标：纯 CSS 房形 */
+.at-menu-ic-home {
+  width: 22rpx;
+  height: 20rpx;
+  background: var(--ui-text-2);
+  clip-path: polygon(50% 0, 100% 42%, 88% 42%, 88% 100%, 12% 100%, 12% 42%, 0 42%);
+}
+/* 「添加到我的小程序」小图标：纯 CSS 五角星 */
+.at-menu-ic-star {
+  width: 24rpx;
+  height: 24rpx;
+  background: var(--ui-primary);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* ===== 按钮 ===== */
+.at-btns {
+  margin-top: 36rpx;
+  display: flex;
+  gap: 20rpx;
+}
+.at-btn {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 42rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  text-align: center;
+  position: relative;
+}
+/* 热区外扩：上下 +2rpx 达 88rpx（视觉零位移，a11y 任务 C） */
+.at-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2rpx;
+  bottom: -2rpx;
+  border: none;
+}
+.at-btn-weak {
+  background: var(--ui-surface-2);
+  color: var(--ui-text-2);
+}
+.at-btn-main {
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-btn, 0 10rpx 22rpx rgba(255, 107, 53, 0.28));
+}
+.at-btn-hover-weak {
+  opacity: 0.8;
+}
+.at-btn-hover-main {
+  opacity: 0.88;
+}

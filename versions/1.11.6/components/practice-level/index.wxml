@@ -1,0 +1,78 @@
+<!-- practice-level：题干 / 选项 / 答错讲解 / 本关结算（P2-1-C 视觉重做） -->
+<view class="pl-root">
+  <!-- L2 单题反馈气泡（答对/答错，0.72s 自动淡出，不阻塞）；飞花令题目（带 origin）由出处卡替代，不渲染 -->
+  <fx-bubble wx:if="{{!originView}}" type="{{fx.type}}" text="{{fx.text}}" seed="{{fx.seed}}" />
+
+  <!-- 题目模式 -->
+  <block wx:if="{{mode === 'question' && question}}">
+    <view class="pl-progress">
+      <view class="pl-progress-text">第 {{index + 1}} / {{total}} 题</view>
+      <view class="pl-progress-track">
+        <view class="pl-progress-fill" style="width: {{total > 0 ? (index + 1) * 100 / total : 0}}%;"></view>
+      </view>
+    </view>
+    <view class="pl-stem {{question.stem.length > 6 ? 'is-long' : ''}}">{{question.stem}}</view>
+
+    <view class="pl-options">
+      <!-- T4-3 T2-1b/T3-3：选项走 option-card（五态）；答错且 allowRetry 给一次重试 -->
+      <option-card
+        wx:for="{{optionCards}}"
+        wx:key="_idx"
+        option="{{item}}"
+        bind:tap="onOptionCardTap"
+      />
+    </view>
+
+    <!-- 飞花令出处卡（2026-10-02）：答题后替换气泡+解析卡；正确句高亮 -->
+    <view wx:if="{{answered && originView}}" class="pl-origin" id="plOrigin">
+      <view class="pl-origin-head">
+        <text class="pl-origin-from">出自</text>
+        <text class="pl-origin-title">{{originView.titleDisplay}}</text>
+        <text wx:if="{{originView.meta}}" class="pl-origin-meta">{{originView.meta}}</text>
+      </view>
+      <view class="pl-origin-body">
+        <view wx:if="{{originView.clippedTop}}" class="pl-origin-more">…</view>
+        <view wx:for="{{originView.lines}}" wx:key="index"
+              class="pl-origin-line {{index === originView.answerLine ? 'is-answer' : ''}}">{{item}}</view>
+        <view wx:if="{{originView.clippedBottom}}" class="pl-origin-more">…</view>
+      </view>
+    </view>
+
+    <!-- T4-3 T2-1b/T3-3：讲解 + 重试走 feedback-panel（颜色+图标+文字三重；避免与 fx-bubble 双重反馈）；
+         飞花令题目（带 origin）由出处卡替代，不渲染此面板 -->
+    <block wx:if="{{answered && !originView}}">
+      <feedback-panel wx:if="{{retryState === 'done' && retryRight}}" fb="{{ {type: 'hint', title: '这次对啦！', text: '记住它就更好啦，继续加油！'} }}" />
+      <feedback-panel wx:elif="{{isRight}}" fb="{{ {type: 'correct', title: '答对啦', text: question.explanation} }}" />
+      <feedback-panel wx:elif="{{retryState === 'active'}}" fb="{{ {type: 'wrong', title: '答错了，再选一次', text: question.explanation, retryText: '再选一个再试一次'} }}" bind:retry="onRetryHint" />
+      <feedback-panel wx:else fb="{{ {type: 'wrong', title: '答错了，记住这个', text: question.explanation} }}" />
+    </block>
+
+    <button wx:if="{{answered}}" class="pl-next" bindtap="onNextTap">继续</button>
+  </block>
+
+  <!-- 结算模式：正确率 + 用时 + 星级 + 最好成绩（结算页本身即庆祝页：fx-l1 入场 + 星星逐颗 + 光环；
+       5 星制；庆祝动效层并列挂在结算卡之上：5 星=满分档 / 4 星=彩带档 / 1–3 星=不出动效） -->
+  <block wx:if="{{mode === 'summary' && summary}}">
+    <view class="pl-sum fx-l1-card">
+      <view class="pl-sum-stars">
+        <view class="fx-l1-ring pl-sum-ring"></view>
+        <view wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="pl-star {{item <= summary.stars ? 'on' : ''}} fx-l1-star" style="animation-delay: {{260 + index * 90}}ms;"><view class="ci ci-star-simple {{item <= summary.stars ? 'is-active' : 'is-off'}}"></view></view>
+      </view>
+      <view class="pl-sum-line">正确 {{summary.correct}} / {{summary.total}} 题</view>
+      <view class="pl-sum-line">用时 {{summary.seconds}} 秒</view>
+      <view class="pl-sum-tip">{{summary.stars >= 5 ? '全对，太棒了！' : summary.stars >= 3 ? '不错，错的下关再来' : '别灰心，多练一遍就会'}}</view>
+      <view class="pl-sum-best" wx:if="{{bestStars > 0}}">
+        <text class="pl-sum-best-label">本关最好成绩</text>
+        <view class="pl-sum-best-stars">
+          <view wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="ci ci-star-simple pl-best-star {{item <= bestStars ? 'is-active' : 'is-off'}}"></view>
+        </view>
+      </view>
+      <share-button scene="{{shareScene}}" bind:tap="onShareTap" />
+      <slot></slot>
+    </view>
+    <celebrate-layer show="{{mode === 'summary'}}" level="{{summary.stars}}" />
+  </block>
+
+  <!-- 转发缩略图离屏画布（share-thumb.js 绘制，5:4 500×400；结算是组件承载时由组件出图） -->
+  <canvas type="2d" id="shareThumb" class="share-thumb-canvas"></canvas>
+</view>

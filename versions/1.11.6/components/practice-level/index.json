@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "fx-bubble": "/components/fx-bubble/index",
+    "celebrate-layer": "/components/celebrate-layer/index",
+    "share-button": "/components/share-button/index",
+    "option-card": "/components/option-card/index",
+    "feedback-panel": "/components/feedback-panel/index"
+  }
+}

@@ -1,0 +1,56 @@
+/* paywall — 付费墙内容区（容器样式复用 bottom-sheet；颜色/字号走全局 --ui-* 变量） */
+.pw-body { padding-bottom: 24rpx; }
+
+.pw-term {
+  font-size: var(--ui-font-aux);
+  color: var(--ui-muted);
+  margin-bottom: var(--ui-space-s);
+}
+
+.pw-line {
+  font-size: var(--ui-font-body);
+  color: var(--ui-text);
+  line-height: 1.6;
+  margin-bottom: var(--ui-space-s);
+}
+.pw-strong { font-weight: 600; }
+.pw-line-sub {
+  font-size: var(--ui-font-aux);
+  color: var(--ui-muted);
+}
+
+.pw-price {
+  font-size: var(--ui-font-h2);
+  font-weight: 600;
+  color: var(--ui-text);
+  margin: var(--ui-space-s) 0;
+}
+
+.pw-sup {
+  font-size: var(--ui-font-h2);
+  font-weight: 600;
+  color: var(--ui-text);
+  margin-bottom: var(--ui-space-s);
+}
+.pw-sup-sub {
+  font-size: var(--ui-font-body);
+  color: var(--ui-text);
+  margin-bottom: var(--ui-space-m);
+}
+
+.pw-btn { margin-top: var(--ui-space-m); }
+
+.pw-fine {
+  font-size: var(--ui-font-note);
+  color: var(--ui-muted);
+  line-height: 1.5;
+  margin-top: var(--ui-space-s);
+}
+
+.pw-link {
+  font-size: var(--ui-font-sub);
+  color: var(--ui-primary);
+  margin-top: var(--ui-space-m);
+  text-align: center;
+  padding: 8rpx 0;
+}

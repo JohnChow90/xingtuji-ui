@@ -1,0 +1,12 @@
+<button
+  class="ub ub-{{type}} ub-{{size}} {{block ? 'ub-block' : ''}} {{disabled ? 'is-disabled' : ''}} {{loading ? 'is-loading' : ''}}"
+  hover-class="{{disabled || loading ? 'none' : 'ub-press'}}"
+  hover-stay-time="60"
+  aria-role="button"
+  aria-disabled="{{disabled}}"
+  aria-busy="{{loading}}"
+  aria-label="{{ariaLabel || '按钮'}}"
+  catchtap="onTap">
+  <view wx:if="{{loading}}" class="ub-spinner" aria-hidden="true"></view>
+  <slot></slot>
+</button>

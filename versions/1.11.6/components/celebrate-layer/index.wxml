@@ -1,0 +1,25 @@
+<!-- celebrate-layer：L1 完成庆祝动效层（仅 4星/5星 渲染；压在庆祝弹窗之上，不挡点击） -->
+<view wx:if="{{show && sides.length}}" class="fx-layer">
+  <!-- 满分徽（ci-trophy，E4 emoji 收编）：满分档专属，渲染在庆祝动效层（不在弹窗 DOM 里），居中偏上，停留 5s 后淡出 -->
+  <view wx:if="{{fx100}}" class="fx-l1-100"><view class="ci ci-trophy fx-100-glyph"></view></view>
+
+  <!-- 烟花 ×2（仅满分档）：上升光尾 + 中心闪光 + 8 个向上偏光点；1250ms × 4 波 = 5s，播完即止 -->
+  <block wx:if="{{fwLeft.length}}">
+    <view class="fx-fw" style="left: 39%; top: 29%;">
+      <view class="fx-fw-trail fx-l1-spark" style="animation-name: fwRise;"></view>
+      <view class="fx-fw-core fx-l1-core"></view>
+      <view wx:for="{{fwLeft}}" wx:key="k" class="fx-fw-spark fx-l1-spark {{item.cls}}" style="{{item.style}}"></view>
+    </view>
+    <view class="fx-fw" style="left: 63%; top: 18%;">
+      <view class="fx-fw-trail fx-l1-spark" style="animation-name: fwRise; animation-delay: 180ms;"></view>
+      <view class="fx-fw-core fx-l1-core" style="animation-delay: 180ms;"></view>
+      <view wx:for="{{fwRight}}" wx:key="k" class="fx-fw-spark fx-l1-spark {{item.cls}}" style="{{item.style}}"></view>
+    </view>
+  </block>
+
+  <!-- 卷曲小彩带 + 起爆亮光（5星 左右各 10 条 / 4星 左下 8 条），2s 内飞完 -->
+  <view wx:for="{{sides}}" wx:key="key" class="fx-side {{item.key}}">
+    <view class="fx-l1-flash"></view>
+    <view wx:for="{{item.curls}}" wx:for-item="curl" wx:key="k" class="fx-l1-curl fx-curl {{curl.cls}}" style="{{curl.style}}"></view>
+  </view>
+</view>

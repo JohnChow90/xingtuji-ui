@@ -1,0 +1,7 @@
+<view class="es" aria-role="alert" aria-label="{{es.title}}">
+  <view wx:if="{{es.clay}}" class="ci es-icon {{es.clay}}" aria-hidden="true"></view>
+  <view wx:else class="ci {{es.icon || 'ci-star-simple'}} es-icon" aria-hidden="true"></view>
+  <text class="es-title">{{es.title}}</text>
+  <text wx:if="{{es.desc}}" class="es-desc">{{es.desc}}</text>
+  <app-button wx:if="{{es.actionText}}" size="sm" type="{{es.type === 'offline' || es.type === 'retryable' ? 'primary' : 'secondary'}}" class="es-btn" bind:tap="onAction">{{es.actionText}}</app-button>
+</view>

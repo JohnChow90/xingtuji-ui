@@ -1,0 +1,39 @@
+<!-- 玩法规则说明卡（每日首入弹出）：kind=idiom 成语接龙 / kind=feihua 飞花令
+     2026-10-04 三档升级：初级全关免费；成语初级改备选作答；真接龙保留在高级人机/同屏 -->
+<view class="rt-mask" wx:if="{{visible}}" bindtap="onClose">
+  <view class="rt-card" catchtap="noop">
+    <view class="rt-title">{{kind === 'idiom' ? '成语接龙 · 玩法说明' : '飞花令 · 玩法说明'}}</view>
+
+    <block wx:if="{{kind === 'idiom'}}">
+      <view class="rt-row">
+        <text class="rt-num">1</text>
+        <text class="rt-body">每关一个尾字，从四个成语里选出能接上的那条；答错的成语会进错题本，随时可以重练。</text>
+      </view>
+      <view class="rt-row">
+        <text class="rt-num">2</text>
+        <text class="rt-body">答完自动结算星级（最高 5 星），全部关卡免费。</text>
+      </view>
+      <view class="rt-row">
+        <text class="rt-num">3</text>
+        <text class="rt-body">同屏轮流：一台手机两人轮流真接龙（语音或打字），每人有 3 次「接不上」；好友PK、无限闯关在对应档位里发起。</text>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="rt-row">
+        <text class="rt-num">1</text>
+        <text class="rt-body">每关一个关键字，共 10 道题：从四句诗里选出「含有这个字」的那一句。</text>
+      </view>
+      <view class="rt-row">
+        <text class="rt-num">2</text>
+        <text class="rt-body">答完自动结算星级（最高 5 星），全部关卡免费。</text>
+      </view>
+      <view class="rt-row">
+        <text class="rt-num">3</text>
+        <text class="rt-body">同屏轮流：一台手机两人轮流答题；好友PK 分享给好友，24 小时内接力完成。</text>
+      </view>
+    </block>
+
+    <button class="rt-btn" bindtap="onClose">知道了</button>
+  </view>
+</view>

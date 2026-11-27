@@ -1,0 +1,10 @@
+<!-- 课内练习中枢·统一册选择器：12 册短标签 4 列网格，当前册橙色选中 -->
+<view class="pbs">
+  <view
+    wx:for="{{items}}"
+    wx:key="gradeId"
+    class="pbs-item {{item.gradeId === current ? 'is-current' : ''}}"
+    data-id="{{item.gradeId}}"
+    bindtap="onTap"
+  >{{item.label}}</view>
+</view>
