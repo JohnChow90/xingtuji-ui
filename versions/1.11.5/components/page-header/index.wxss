@@ -1,0 +1,14 @@
+/* page-header — token 化配色，三态 plain/transparent/dark */
+.ph{width:100%;background:var(--ui-bg);}
+.ph-plain{background:var(--ui-bg);}
+.ph-transparent{background:transparent;}
+.ph-dark{background:var(--ui-space);}
+.ph-row{height:88rpx;display:flex;align-items:center;gap:12rpx;padding:0 var(--ui-page-margin);box-sizing:border-box;}
+.ph-back{width:88rpx;height:88rpx;display:flex;align-items:center;justify-content:center;margin-left:calc(-1 * var(--ui-page-margin));flex-shrink:0;}
+.ph-back-press{opacity:0.6;}
+.ph-back-icon{width:40rpx;height:40rpx;color:var(--ui-text);}
+.ph-dark .ph-back-icon,.ph-transparent .ph-back-icon{color:var(--ui-text-on-space);}
+.ph-title{flex:1;font-size:var(--ui-font-h2);font-weight:600;color:var(--ui-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ph-dark .ph-title,.ph-transparent .ph-title{color:var(--ui-text-on-space);}
+.ph-right{font-size:var(--ui-font-aux);color:var(--ui-text-2);flex-shrink:0;}
+.ph-dark .ph-right,.ph-transparent .ph-right{color:rgba(248,244,233,0.75);}

@@ -1,0 +1,61 @@
+/* task-card — 默认浅色态 + review 金色标记 + done 完成态 + hero 深空变体（11-06 皮肤） */
+.tc{border-radius:var(--ui-radius-lg);background:var(--ui-surface);border:1px solid var(--ui-border);padding:var(--ui-space-xxl);box-shadow:var(--ui-shadow-light);box-sizing:border-box;}
+.tc-top{display:flex;gap:22rpx;align-items:flex-start;}
+.tc-ic{width:80rpx;height:80rpx;border-radius:var(--ui-radius-md);background:rgba(245,122,69,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tc-ic .lin-icon{width:40rpx;height:40rpx;color:var(--ui-primary);}
+.tc-ic .ci{width:40rpx;height:40rpx;}
+.tc-ic-done{background:rgba(47,125,78,0.14);}
+.tc-ic-done .lin-icon{color:var(--ui-success);}
+.tc-body{flex:1;min-width:0;}
+.tc-title{display:block;font-size:30rpx;font-weight:600;color:var(--ui-text);line-height:1.4;}
+.tc-sub{display:block;font-size:var(--ui-font-sub);color:var(--ui-text-2);margin-top:4rpx;line-height:1.5;}
+/* 进度条 */
+.tc-bar{height:14rpx;border-radius:99rpx;background:rgba(29,26,43,0.08);margin:var(--ui-space-l) 0 var(--ui-space-l);overflow:hidden;}
+.tc-bar-in{height:100%;border-radius:99rpx;background:var(--ui-gold);transition:width var(--ui-dur-normal) var(--ui-ease);}
+/* CTA：默认橙底墨字（硬规则1） */
+.tc-go{width:100%;min-height:88rpx;border-radius:var(--ui-radius-md);border:none;background:var(--ui-primary);color:var(--ui-primary-ink);font-size:var(--ui-font-body);font-weight:600;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0;margin-top:4rpx;line-height:1.4;}
+.tc-go-press{transform:scale(0.97);filter:brightness(0.96);}
+.tc-go-secondary{background:var(--ui-surface);color:var(--ui-text);border:1.5px solid var(--ui-border-strong);}
+/* 复习态：金色左条 + 金星图标 */
+.tc-review{border-left:8rpx solid var(--ui-gold);}
+.tc-review .tc-ic{background:rgba(245,200,91,0.28);}
+.tc-review .tc-ic .lin-icon{color:var(--ui-text);}
+.tc-review .tc-go{background:var(--ui-gold);color:var(--ui-gold-ink);}
+/* 完成态：薄荷浅底 */
+.tc-done{background:rgba(191,233,210,0.35);border-color:rgba(47,125,78,0.25);}
+/* 深空 Hero 变体（hero=true）：11-06 氛围，结构/数据源不变 */
+.tc-hero{position:relative;overflow:hidden;background:radial-gradient(130% 170% at 82% -20%, #1E2A5E 0%, var(--ui-space) 55%, #0F1730 100%);border:none;color:var(--ui-text-on-space);box-shadow:var(--ui-shadow-card);}
+/* hero-deep 星点氛围层（定稿 v2.2：纯 radial-gradient，零位图零网络） */
+.tc-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2rpx 2rpx at 18% 26%,rgba(255,253,248,.75),transparent 55%),radial-gradient(2rpx 2rpx at 36% 74%,rgba(255,253,248,.45),transparent 55%),radial-gradient(3rpx 3rpx at 58% 18%,rgba(245,200,91,.7),transparent 55%),radial-gradient(2rpx 2rpx at 74% 58%,rgba(255,253,248,.5),transparent 55%),radial-gradient(2rpx 2rpx at 90% 32%,rgba(245,200,91,.55),transparent 55%);}
+/* hero 叙事区（11-06 Demo hero-copy 口径，2026-11-15 P1-1）：左列文案 + 内联 CTA，让位右下大黏土星 */
+.tc-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:calc(100% - 220rpx);}
+/* 右下大动态黏土星吉祥物（11-06 Demo 口径；2026-11-16 三轮复验 F1：缩至 224×250rpx 防压 CTA，
+   right:-8rpx;bottom:96rpx；tc-copy max-width 保护 CTA 不进星形区域） */
+.tc-clay{position:absolute;right:-8rpx;bottom:96rpx;width:224rpx;height:250rpx;transform:rotate(-4deg);filter:drop-shadow(0 14rpx 14rpx rgba(3,8,24,.28));z-index:1;animation:tc-float 4.8s ease-in-out infinite;}
+@keyframes tc-float{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-14rpx) rotate(-2deg);}}
+/* 金色 kicker 行「星图记 · 今日探索」 */
+.tc-kick{display:flex;align-items:center;gap:10rpx;font-size:22rpx;letter-spacing:2rpx;color:var(--ui-gold);margin-bottom:18rpx;position:relative;z-index:1;}
+.tc-kick-ic{width:22rpx;height:22rpx;color:var(--ui-gold);}
+.tc-hero .tc-top{position:relative;z-index:1;}
+.tc-hero .tc-title{color:var(--ui-text-on-space);font-size:var(--ui-font-h1);font-weight:700;line-height:1.3;}
+/* T1 第四轮（F14）：副文案两行结构——L2 作者·册次·第X首 单行不拆 */
+.tc-hero .tc-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.tc-sub-meta{display:block;font-size:var(--ui-font-note);color:rgba(248,244,233,0.5);margin-top:6rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.tc-hero .tc-sub{color:rgba(248,244,233,0.66);margin-top:10rpx;}
+.tc-hero .tc-ic{background:rgba(245,200,91,0.22);}
+.tc-hero .tc-ic .lin-icon{color:var(--ui-gold);}
+/* hero 内联 CTA（Demo .hero-cta：金色胶囊，非通栏；通栏 tc-go 仅非 hero 用） */
+.tc-go-inline{display:inline-flex;align-items:center;justify-content:center;min-height:80rpx;padding:0 44rpx;margin-top:26rpx;border:none;border-radius:99rpx;background:var(--ui-gold);color:var(--ui-gold-ink);font-size:var(--ui-font-body);font-weight:600;font-family:inherit;line-height:1.4;}
+.is-disabled .tc-go-inline{background:var(--ui-disabled-bg);color:var(--ui-disabled-text);}
+/* hero 底部今日星光进度条（Demo .hero-progress：绝对定位贴底，z-3 压吉祥物之上） */
+.tc-strip{position:absolute;left:44rpx;right:40rpx;bottom:36rpx;z-index:3;display:flex;align-items:center;gap:16rpx;font-size:var(--ui-font-note);color:rgba(255,250,242,0.56);}
+.tc-strip .tc-bar{flex:1;margin:0;background:rgba(255,253,248,0.14);}
+.tc-hero .tc-bar{background:rgba(255,253,248,0.14);}
+.tc-hero .tc-bar-in{background:linear-gradient(90deg,#FFE9A8,var(--ui-gold));}
+.tc-bar-num{font-variant-numeric:tabular-nums;flex-shrink:0;}
+/* hero 预留底部进度条空间（copy 不被贴底条遮挡）；S1.2：仅当有 strip 时预留（.tc-has-strip），无 strip 的 hero 不留空边距 */
+.tc-hero.tc-has-strip{padding-bottom:128rpx;}
+/* 禁用 */
+.is-disabled{opacity:0.55;}
+.is-disabled .tc-go{background:var(--ui-disabled-bg);color:var(--ui-disabled-text);}
+@media (prefers-reduced-motion: reduce){.tc-go-press{transform:none;}.tc-bar-in{transition:none;}.tc-clay{animation:none;transform:rotate(-4deg);}}

@@ -1,0 +1,11 @@
+<view wx:if="{{rw && rw.show !== false}}" class="rw" aria-role="dialog" aria-label="{{rw.title}}" bindtap="onClose">
+  <view class="rw-card" catchtap="noop">
+    <view class="rw-stars" aria-label="{{rw.stars}}颗星">
+      <view wx:for="{{starItems}}" wx:key="index" class="ci ci-star-simple rw-star {{item ? 'is-active' : 'is-off rw-star-off'}}" style="animation-delay:{{index * 180}}ms" aria-hidden="true"></view>
+    </view>
+    <text class="rw-title">{{rw.title}}</text>
+    <text wx:if="{{rw.subText}}" class="rw-sub">{{rw.subText}}</text>
+    <app-button wx:if="{{rw.ctaText}}" size="md" type="primary" class="rw-btn" catchtap="onClose">{{rw.ctaText}}</app-button>
+    <text wx:else class="rw-skip">点任意处继续</text>
+  </view>
+</view>

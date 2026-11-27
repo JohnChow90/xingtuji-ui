@@ -1,0 +1,40 @@
+<view class="tc {{hero ? 'tc-hero' : ''}} {{hero && task && task.barTotal ? 'tc-has-strip' : ''}} {{task && task.mode === 'review' && !hero ? 'tc-review' : ''}} {{task && task.state === 'done' ? 'tc-done' : ''}} {{disabled ? 'is-disabled' : ''}}">
+  <block wx:if="{{hero}}">
+    <!-- hero-deep（11-06 Demo 口径 2026-11-15 P1-1）：金色 kicker + 叙事标题 + 内联 CTA + 右下大动态黏土星 + 底部今日星光进度条 -->
+    <view class="tc-kick"><view class="ci ci-star-simple tc-kick-ic" aria-hidden="true"></view><text>{{kick || '星图记 · 今日探索'}}</text></view>
+    <view class="tc-copy">
+      <text class="tc-title">{{task.title}}</text>
+      <text wx:if="{{task.subText}}" class="tc-sub">{{task.subText}}</text>
+      <text wx:if="{{task.subTitle}}" class="tc-sub">{{task.subTitle}}</text>
+      <text wx:if="{{task.subMeta}}" class="tc-sub-meta">{{task.subMeta}}</text>
+      <button class="tc-go-inline" hover-class="{{disabled ? 'none' : 'tc-go-press'}}"
+        aria-role="button" aria-label="{{task.cta || '开始学习'}}" aria-disabled="{{disabled}}"
+        bindtap="onStart">{{task.cta || '开始学习'}}</button>
+    </view>
+    <view class="tc-clay clay-star" aria-hidden="true"></view>
+    <!-- S1.2：仅在传入 barTotal 时渲染底部进度条（首页 hero 传，中枢 hero 不传） -->
+    <view wx:if="{{task.barTotal}}" class="tc-strip" aria-role="progressbar" aria-label="{{task.barTitle || '今日星光'}}{{task.barNow}}/{{task.barTotal}}">
+      <text class="tc-strip-l">{{task.barTitle || '今日星光'}}</text>
+      <view class="tc-bar"><view class="tc-bar-in" style="width:{{task.progress}}%"></view></view>
+      <text class="tc-bar-num">{{task.barNow}} / {{task.barTotal}}</text>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="tc-top">
+      <view class="tc-ic {{task && task.state === 'done' && !hero ? 'tc-ic-done' : ''}}" aria-hidden="true">
+        <view class="{{task && task.state === 'done' && !hero ? 'lin-icon icon-check' : (task && task.mode === 'review' ? 'ci ci-star' : 'ci ci-book-open')}}"></view>
+      </view>
+      <view class="tc-body">
+        <text class="tc-title">{{task.title}}</text>
+        <text wx:if="{{task.subText}}" class="tc-sub">{{task.subText}}</text>
+      </view>
+    </view>
+    <view wx:if="{{task.state === 'doing' && task.progress >= 0 && !hero}}" class="tc-bar" aria-role="progressbar" aria-label="进度{{task.progress}}%">
+      <view class="tc-bar-in" style="width:{{task.progress}}%"></view>
+    </view>
+    <button class="tc-go {{task && task.state === 'done' ? 'tc-go-secondary' : ''}}"
+      hover-class="{{disabled ? 'none' : 'tc-go-press'}}"
+      aria-role="button" aria-label="{{task.cta || '开始学习'}}" aria-disabled="{{disabled}}"
+      bindtap="onStart">{{task.cta || '开始学习'}}</button>
+  </block>
+</view>

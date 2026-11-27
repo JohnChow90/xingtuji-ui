@@ -1,0 +1,17 @@
+{
+  "usingComponents": {
+    "app-button": "/components/app-button/index",
+    "page-header": "/components/page-header/index",
+    "section-heading": "/components/section-heading/index",
+    "task-card": "/components/task-card/index",
+    "entry-card": "/components/entry-card/index",
+    "adv-entry": "/components/adv-entry/index",
+    "star-progress": "/components/star-progress/index",
+    "option-card": "/components/option-card/index",
+    "feedback-panel": "/components/feedback-panel/index",
+    "empty-state": "/components/empty-state/index",
+    "reward-overlay": "/components/reward-overlay/index",
+    "bottom-sheet": "/components/bottom-sheet/index"
+  },
+  "navigationBarTitleText": "UI 组件预览"
+}

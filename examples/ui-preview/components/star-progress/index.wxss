@@ -1,0 +1,19 @@
+/* star-progress — 打卡日历（D3 v2.2）：金星只做填充（硬规则2），格内文字墨色 */
+.sp{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--ui-space-l) var(--ui-space-xl);box-sizing:border-box;}
+.sp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--ui-space-m);}
+.sp-title{font-size:var(--ui-font-sub);font-weight:600;color:var(--ui-text);}
+.sp-streak{font-size:var(--ui-font-aux);color:var(--ui-muted);font-variant-numeric:tabular-nums;}
+.sp-grid{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:10rpx;}
+.sp-cell{aspect-ratio:1/1.12;border-radius:var(--ui-radius-sm);background:rgba(29,26,43,0.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6rpx;box-sizing:border-box;}
+.sp-day{font-size:20rpx;color:var(--ui-muted);}
+.sp-cell .lin-icon{width:24rpx;height:24rpx;color:rgba(29,26,43,0.22);}
+.sp-cell .ci{width:24rpx;height:24rpx;}
+/* 已打卡：金色星（D7 五角星） */
+.sp-done{background:rgba(245,200,91,0.2);}
+.sp-done .lin-icon{color:var(--ui-gold-strong);}
+/* 今日：橙描边高亮 */
+.sp-today{border:3rpx solid var(--ui-primary);background:var(--ui-skin-coral);}
+.sp-today .lin-icon{color:var(--ui-primary);}
+/* 提示行：只表达连续性 + 下一奖励 */
+.sp-tip{display:block;font-size:var(--ui-font-aux);color:var(--ui-muted);margin-top:var(--ui-space-m);line-height:1.5;}
+.sp-tip b{color:var(--ui-text);font-weight:600;}

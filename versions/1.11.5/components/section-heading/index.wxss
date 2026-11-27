@@ -1,0 +1,7 @@
+/* section-heading — token 化 */
+.sh{display:flex;align-items:center;justify-content:space-between;padding:var(--ui-space-xl) 4rpx var(--ui-space-m);}
+.sh-main{display:flex;align-items:baseline;gap:12rpx;min-width:0;}
+.sh-title{font-size:var(--ui-font-h2);font-weight:600;color:var(--ui-text);}
+.sh-hint{font-size:var(--ui-font-aux);color:var(--ui-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sh-action{font-size:var(--ui-font-aux);color:var(--ui-primary);padding:12rpx 0 12rpx 16rpx;flex-shrink:0;}
+.sh-action-press{opacity:0.6;}

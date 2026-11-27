@@ -1,0 +1,93 @@
+/**
+ * ui-v2-tokens.wxss — 星图记 T4 新版 UI 设计 token（T4-1-1）
+ *
+ * 独立命名空间：只含 --ui-* 变量，不读旧四套主题变量、不继承付费主题（2026-11-12 拍板）。
+ * 挂载在 page 上，沿节点树继承进自定义组件（组件 styleIsolation 不影响 CSS 变量继承）。
+ * 依据：《星图记_T4_设计定稿_v2.2_合流版_20261114》§一/§二/§三/§四。
+ * 红线：本文件外禁止再定义 --ui-*；业务 WXSS 禁止硬编码色值。
+ */
+page {
+  /* —— 8 基色（D1 冻结） —— */
+  --ui-space: #151D3C;
+  --ui-orange: #F57A45;
+  --ui-gold: #F5C85B;
+  --ui-mint: #BFE9D2;
+  --ui-sky: #BADFF5;
+  --ui-cream: #FFF7E9;
+  --ui-paper: #FFFDF8;
+  --ui-ink: #1D1A2B;
+
+  /* —— 底与面 —— */
+  --ui-bg: #FFF7E9;
+  --ui-surface: #FFFDF8;
+  --ui-surface-2: #F4EFE4;
+  --ui-overlay: rgba(21, 29, 60, 0.56);
+
+  /* —— 字 —— */
+  --ui-text: #1D1A2B;
+  --ui-text-2: rgba(29, 26, 43, 0.72);
+  --ui-text-3: rgba(29, 26, 43, 0.52);
+  --ui-muted: #6E6A7C;
+  --ui-text-on-space: #F8F4E9;
+
+  /* —— 品牌与状态（压深档经 WCAG 实测 ≥4.5:1） —— */
+  --ui-primary: #F57A45;
+  --ui-primary-ink: #1D1A2B;
+  --ui-primary-strong: #C9491A;
+  --ui-gold-ink: #1D1A2B;
+  --ui-gold-strong: #C8901E;
+  --ui-success: #2F7D4E;
+  --ui-success-soft: #BFE9D2;
+  --ui-info: #36719A;
+  --ui-info-soft: #BADFF5;
+  --ui-danger: #C0392B;
+  --ui-danger-soft: #FBE3E0;
+
+  /* —— 描边与禁用 —— */
+  --ui-border: rgba(29, 26, 43, 0.1);
+  --ui-border-strong: rgba(29, 26, 43, 0.18);
+  --ui-disabled-bg: #EDE9E0;
+  --ui-disabled-text: #A8A49B;
+
+  /* —— 皮肤层：探索入口四色浅底（只做卡底，不进语义） —— */
+  --ui-skin-mint: #E7F6EC;
+  --ui-skin-sky: #E3F1FA;
+  --ui-skin-gold: #FDF3D9;
+  --ui-skin-coral: #FBE9E4;
+
+  /* —— 字体层级（750rpx 设计稿） —— */
+  --ui-font-h1: 44rpx;
+  --ui-font-h2: 34rpx;
+  --ui-font-body: 28rpx;
+  --ui-font-sub: 26rpx;
+  --ui-font-aux: 24rpx;
+  --ui-font-note: 22rpx;
+  --ui-font-serif: "Songti SC", "STSong", "SimSun", serif;
+
+  /* —— 间距 —— */
+  --ui-space-xs: 4rpx;
+  --ui-space-s: 8rpx;
+  --ui-space-m: 12rpx;
+  --ui-space-l: 16rpx;
+  --ui-space-xl: 24rpx;
+  --ui-space-xxl: 32rpx;
+  --ui-page-margin: 24rpx;
+
+  /* —— 圆角 3 档 —— */
+  --ui-radius-sm: 16rpx;
+  --ui-radius-md: 24rpx;
+  --ui-radius-lg: 32rpx;
+
+  /* —— 阴影 3 档 —— */
+  --ui-shadow-light: 0 2rpx 8rpx rgba(21, 29, 60, 0.06);
+  --ui-shadow-card: 0 8rpx 24rpx rgba(21, 29, 60, 0.1);
+  --ui-shadow-float: 0 16rpx 48rpx rgba(21, 29, 60, 0.18);
+
+  /* —— 动效 —— */
+  --ui-dur-fast: 160ms;
+  --ui-dur-normal: 240ms;
+  --ui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* —— 命中区 —— */
+  --ui-hit: 88rpx; /* ≥44px @375 */
+}

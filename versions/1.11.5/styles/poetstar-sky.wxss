@@ -1,0 +1,333 @@
+/**
+ * poetstar-sky.wxss — 星空页 / 诗人星图页 共享样式（T1 抽取，2026-11-12）
+ *
+ * 两页 @import 本文件：canvas 层、提示行翻图栏、深空诗卡弹窗面板三段视觉原子单一来源；
+ * 页面私有部分（星空页头部/星卡入口/朗读按钮/纠错、诗人页头部/空态）留在各自 wxss。
+ * 口径：P2.5 深空 token（面板 #0B1A31 / 次级 #91A2B8 / 星光黄 #F5C85B / 暖橙 #F57A45）。
+ * 禁止两套样式漂移：改这里的视觉必须同时走查星空页与诗人页。
+ */
+
+/* ---------------- canvas 层 ---------------- */
+
+.canvas-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.starry-canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas-touch-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+}
+
+/* ---------------- 提示行与翻图栏 ---------------- */
+
+.next-hint-bar {
+  position: absolute;
+  top: 178rpx;
+  left: 32rpx;
+  right: 32rpx;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+.next-hint-icon {
+  width: 28rpx;
+  height: 28rpx;
+  color: #F5C85B;
+  flex-shrink: 0;
+}
+.next-hint-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: rgba(255, 235, 180, 0.85);
+  letter-spacing: 1rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hint-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.map-pager {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.map-nav-arrow {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1;
+}
+.map-nav-arrow.disabled {
+  color: rgba(255, 255, 255, 0.2);
+}
+.map-nav-pos {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.55);
+  min-width: 64rpx;
+  text-align: center;
+}
+
+/* ---------------- 诗卡弹层：深空面板 ----------------
+ * token 口径（Obsidian《星图记_诗星海_P2.5_UI升级方案》）：深空面板 #0B1A31 / 深空中层 #061022 /
+ * 正文浅色 #F7F2E7 / 次级文字 #91A2B8 / 星光黄 #F5C85B / 暖橙 #F57A45 */
+
+.poem-popup {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.popup-mask {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(2,5,11,0.7);
+}
+
+.popup-card {
+  position: relative;
+  width: calc(100% - 48rpx);
+  margin: 0 24rpx;
+  background: #0B1A31;
+  border-radius: 32rpx;
+  border: 1rpx solid rgba(145,162,184,0.18);
+  box-shadow: 0 20rpx 60rpx rgba(0,0,0,0.5);
+  padding: 48rpx 40rpx 36rpx;
+  max-height: 76vh;
+  overflow-y: auto;
+  animation: popupUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popupUp {
+  from { opacity: 0; transform: translateY(120rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 状态角标：未点亮=次级描边；已点亮=星光黄 */
+.popup-tag {
+  align-self: center;
+  font-size: 22rpx;
+  border-radius: 12rpx;
+  padding: 6rpx 22rpx;
+  margin-bottom: 18rpx;
+  color: #91A2B8;
+  border: 1rpx solid rgba(145,162,184,0.4);
+}
+.popup-tag.lit {
+  color: #F5C85B;
+  border-color: rgba(245,200,91,0.5);
+}
+
+.popup-close {
+  position: absolute;
+  top: 20rpx;
+  right: 24rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #91A2B8;
+  z-index: 2;
+}
+
+.popup-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.poem-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #F7F2E7;
+  margin-bottom: 10rpx;
+  text-align: center;
+}
+
+.poem-author {
+  font-size: 26rpx;
+  color: #91A2B8;
+  margin-bottom: 22rpx;
+  letter-spacing: 2rpx;
+}
+
+.poem-divider {
+  width: 120rpx;
+  height: 2rpx;
+  background: rgba(145,162,184,0.25);
+  margin-bottom: 26rpx;
+}
+
+.poem-content {
+  width: 100%;
+  max-height: 40vh;
+}
+
+.poem-scroll-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 4rpx 0 8rpx;
+}
+
+/* 正文：真机走查 F3——原 38rpx/字距 8rpx 过大，收敛为 34rpx/字距 4rpx/行距 1.7 */
+.poem-line {
+  font-size: 34rpx;
+  color: #F7F2E7;
+  letter-spacing: 4rpx;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* 拼音/特读说明（星光黄小字，左对齐） */
+.poem-note {
+  width: 100%;
+  margin-top: 22rpx;
+  font-size: 24rpx;
+  color: #F5C85B;
+  line-height: 1.6;
+}
+
+/* 来源注记（次级小字） */
+.poem-source {
+  width: 100%;
+  margin-top: 18rpx;
+  font-size: 22rpx;
+  color: #91A2B8;
+  line-height: 1.5;
+}
+
+/* 长诗下滑提示：仅在内容溢出时显示，滑到底部后消失 */
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #91A2B8;
+  letter-spacing: 2rpx;
+}
+
+.scroll-hint-arrow {
+  font-size: 28rpx;
+  line-height: 1;
+  animation: hintBounce 1.4s ease-in-out infinite;
+}
+
+@keyframes hintBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(6rpx); opacity: 1; }
+}
+
+/* 弹层按钮竖排容器 + 去背诵按钮（暖橙底白字，两页同款） */
+.popup-footer {
+  margin-top: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.btn-recite, .btn-recite-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  width: 100%;
+  height: 88rpx;
+  min-height: auto;
+  margin: 0;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  border: none;
+  line-height: 1;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.btn-recite-go {
+  background: #F57A45;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.btn-recite-go:active {
+  background: #E06A38;
+}
+
+.btn-recite-go::after {
+  border: none;
+}
+
+.btn-text {
+  font-size: 30rpx;
+}
+
+/* 正文加载中 / 失败重试（深空面板 → 次级文字） */
+.poem-loading {
+  padding: 40rpx 0;
+}
+.poem-loading-text {
+  font-size: 26rpx;
+  color: #91A2B8;
+  letter-spacing: 2rpx;
+}
+.poem-fail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18rpx;
+  padding: 30rpx 0 10rpx;
+}
+.poem-fail-text {
+  font-size: 26rpx;
+  color: #91A2B8;
+}
+.btn-retry {
+  margin: 0;
+  padding: 0 40rpx;
+  height: 68rpx;
+  min-height: auto;
+  line-height: 68rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #F5C85B;
+  background: transparent;
+  border: 1rpx solid rgba(245,200,91,0.5);
+}
+.btn-retry::after {
+  border: none;
+}

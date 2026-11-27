@@ -1,0 +1,26 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify all version snapshots
+        run: |
+          set -e
+          found=0
+          for d in versions/*/; do
+            if [ -f "$d/manifest.json" ]; then
+              found=1
+              echo "verifying $d"
+              node scripts/verify-version.mjs "$d"
+            fi
+          done
+          [ "$found" = "1" ] || { echo "no version snapshots found"; exit 1; }

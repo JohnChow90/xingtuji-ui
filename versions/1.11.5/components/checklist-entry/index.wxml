@@ -1,0 +1,11 @@
+<!-- SEO C1-2：入口卡根节点用真实 <navigator>（爬虫可从诵读/首页静态结构直达清单；原 bindtap+wx.navigateTo 双触发已收敛为单一 navigator 导航） -->
+<navigator class="cle-card card-press" url="/packages/checklist/checklist?from=recite" hover-class="none">
+  <view class="cle-icon-wrap">
+    <view class="cle-icon ci ci-bei" aria-hidden="true"></view>
+  </view>
+  <view class="cle-info">
+    <view class="cle-title">课标必背清单</view>
+    <view class="cle-sub">一到六年级 · 已掌握 {{totalMastered}}/{{totalReady}}</view>
+  </view>
+  <view class="cle-arrow">›</view>
+</navigator>

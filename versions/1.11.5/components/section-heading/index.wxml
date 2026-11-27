@@ -1,0 +1,7 @@
+<view class="sh">
+  <view class="sh-main">
+    <text class="sh-title">{{title}}</text>
+    <text wx:if="{{hint}}" class="sh-hint">{{hint}}</text>
+  </view>
+  <text wx:if="{{actionText}}" class="sh-action" hover-class="sh-action-press" aria-role="button" aria-label="{{actionText}}" bindtap="onAction">{{actionText}}</text>
+</view>

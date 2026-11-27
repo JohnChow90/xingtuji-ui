@@ -1,0 +1,23 @@
+<!-- practice-turn：回合条 + 当前答题方 + 我接不上（≤3）+ 系统补句 -->
+<view class="pt-root">
+  <view class="pt-row">
+    <view class="pt-round">第 {{round}} / {{totalRounds}} 回合</view>
+    <view class="pt-turn">轮到 <text class="pt-turn-name">{{currentPlayer}}</text></view>
+  </view>
+
+  <view class="pt-pass-row">
+    <view class="pt-pass-count">
+      「我接不上」剩余 <text class="pt-pass-num {{passesLeft <= 0 ? 'is-out' : ''}}">{{passesLeft}}</text> / 3 次
+    </view>
+    <button
+      class="pt-pass-btn {{(!passEnabled || passesLeft <= 0) ? 'is-disabled' : ''}}"
+      size="mini"
+      bindtap="onPassTap"
+    >我接不上</button>
+  </view>
+
+  <view wx:if="{{systemSupply}}" class="pt-supply">
+    <view class="pt-supply-title">{{supplyBy}} 接不上，系统补一句：</view>
+    <view class="pt-supply-body">{{systemSupply}}</view>
+  </view>
+</view>

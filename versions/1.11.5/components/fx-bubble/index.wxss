@@ -1,0 +1,54 @@
+/* fx-bubble：L2 单题反馈气泡（颜色全部走主题 token） */
+.fx-bubble {
+  position: fixed;
+  left: 50%;
+  top: 24%;
+  transform: translate(-50%, 0);
+  max-width: 420rpx;
+  padding: 16rpx 28rpx;
+  border-radius: var(--radius-full);
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+  opacity: 0; /* 无动画/动画结束后的静止态：不可见（动效终帧即 opacity:0） */
+}
+.fx-bubble.right {
+  background: var(--ui-success-soft);
+  color: var(--ui-success);
+}
+.fx-bubble.wrong {
+  background: var(--ui-skin-coral);
+  color: var(--ui-primary-strong);
+}
+.fx-bubble-text { line-height: 1.4; }
+
+/* 对勾图标（组件内自绘，等价 app.wxss .lin-icon.icon-check） */
+.fx-bubble-icon {
+  display: inline-block;
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDYgOSAxN2wtNS01Ii8+PC9zdmc+");
+  mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDYgOSAxN2wtNS01Ii8+PC9zdmc+");
+}
+
+/* a/b 两套同值 keyframes：seed 交替切换类名，实现连续答题每次都重播 */
+.fx-bubble.is-a { animation: fxBubbleA 720ms ease both; }
+.fx-bubble.is-b { animation: fxBubbleB 720ms ease both; }
+
+/* 组件内 keyframes 兜底副本（与 app.wxss 同值，保证组件作用域内一定可解析） */
+@keyframes fxBubbleA { 0%{opacity:0;transform:translate(-50%,10rpx) scale(.94)} 16%{opacity:1;transform:translate(-50%,0) scale(1)} 72%{opacity:1} 100%{opacity:0;transform:translate(-50%,-8rpx) scale(1)} }
+@keyframes fxBubbleB { 0%{opacity:0;transform:translate(-50%,10rpx) scale(.94)} 16%{opacity:1;transform:translate(-50%,0) scale(1)} 72%{opacity:1} 100%{opacity:0;transform:translate(-50%,-8rpx) scale(1)} }

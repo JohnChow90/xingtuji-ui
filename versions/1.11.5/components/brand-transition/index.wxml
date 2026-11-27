@@ -1,0 +1,48 @@
+<!-- brand-transition — R7 UI 焕新过渡（去 Logo 版）：总轴 5000ms 四相位；0.9s 跳过；reduce-motion 直通；全程无 Logo / 无位图 / 无 emoji；跳过按钮左上角（避让系统胶囊） -->
+<view class="bt-mask {{jumped ? 'is-jumped' : ''}}" wx:if="{{visible}}" catchtap="noop">
+  <view class="bt-topline"><text>星图记 · 新一章</text></view>
+
+  <!-- P1 全新的星图记（光晕呼吸 + 上浮淡入） -->
+  <view class="bt-phase bt-p1">
+    <view class="bt-halo"></view>
+    <view class="bt-copy">
+      <text class="bt-main">全新的星图记</text>
+      <text class="bt-sub">从熟悉的星空，走向新的探索</text>
+    </view>
+  </view>
+
+  <!-- P2 换新装（纯 CSS 三卡扇面：左星空 / 右答题 / 中心首页；错峰入场） -->
+  <view class="bt-phase bt-p2">
+    <view class="bt-copy">
+      <text class="bt-main">星图记换新装</text>
+      <text class="bt-sub">新首页 · 新学习中枢 · 新星卡</text>
+    </view>
+    <view class="bt-fan" aria-hidden="true">
+      <view class="bt-shot bt-sky"><view class="ci ci-star-simple bt-sky-s1"></view><view class="ci ci-star-simple bt-sky-s2"></view><view class="ci ci-star-simple bt-sky-s3"></view></view>
+      <view class="bt-shot bt-quiz"><view class="bt-quiz-head"><view class="ci ci-zi bt-quiz-ic"></view><view class="bt-qbar"></view></view><view class="bt-opt"></view><view class="bt-opt"></view><view class="bt-opt"></view></view>
+      <view class="bt-shot bt-home"><view class="bt-hero"><view class="ci ci-star-simple bt-hero-ic"></view><view class="bt-hero-cta"></view></view><view class="bt-tile"></view><view class="bt-tile short"></view></view>
+    </view>
+  </view>
+
+  <!-- P3 焕新完成（两步清单：勾选点亮 + 连线展开） -->
+  <view class="bt-phase bt-p3">
+    <view class="bt-copy"><text class="bt-main">焕新完成</text></view>
+    <view class="bt-steps" aria-hidden="true">
+      <view class="bt-step"><view class="bt-tick t1"></view><text class="bt-step-name">界面焕新</text><text class="bt-step-val">已完成</text></view>
+      <view class="bt-line"></view>
+      <view class="bt-step"><view class="bt-tick t2"></view><text class="bt-step-name">学习进度</text><text class="bt-step-val">原样保留</text></view>
+    </view>
+  </view>
+
+  <!-- P4 就位（tagline + 继续探索；forwards 保持可点） -->
+  <view class="bt-phase bt-p4">
+    <view class="bt-copy">
+      <text class="bt-main">你的星图，从这里继续生长。</text>
+      <text class="bt-sub">学习、点亮与收藏，一直都在</text>
+    </view>
+    <view class="bt-continue" hover-class="bt-continue-hover" catchtap="onContinue" aria-role="button" aria-label="继续探索"><text>继续探索</text></view>
+  </view>
+
+  <!-- 跳过（0.9s 后出现；瞬切就位态，不写标记） -->
+  <view class="bt-skip {{canSkip ? 'show' : ''}}" hover-class="bt-skip-hover" catchtap="onSkip" aria-role="button" aria-label="跳过动画"><text>跳过</text></view>
+</view>

@@ -1,0 +1,21 @@
+<view class="lrp" wx:if="{{panel && panel.visible}}">
+  <view class="lrp-result">
+    <view class="lrp-icon ci ci-star-simple" aria-hidden="true"></view>
+    <text class="lrp-score">{{panel.scoreText}}</text>
+  </view>
+  <view class="lrp-mastery" wx:if="{{panel.masteryText}}">
+    <text>{{panel.masteryText}}</text>
+    <text class="lrp-review-next" wx:if="{{panel.reviewNextText}}">{{panel.reviewNextText}}</text>
+  </view>
+  <view class="lrp-next" wx:if="{{panel.nextTitle}}">
+    <view class="lrp-next-label">下一步</view>
+    <view class="lrp-next-card" bindtap="onNext" hover-class="lrp-next-card-hover">
+      <view class="lrp-next-main">
+        <text class="lrp-next-title">{{panel.nextTitle}}</text>
+        <text class="lrp-next-sub" wx:if="{{panel.nextSubText}}">{{panel.nextSubText}}</text>
+      </view>
+      <text class="lrp-next-arrow">›</text>
+    </view>
+  </view>
+  <button class="lrp-home-btn" wx:if="{{showHome}}" bindtap="onHome">回首页</button>
+</view>

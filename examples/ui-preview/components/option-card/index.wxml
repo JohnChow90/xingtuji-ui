@@ -1,0 +1,8 @@
+<view class="oc oc-{{option.state || 'default'}}" hover-class="{{option.state === 'default' ? 'oc-press' : 'none'}}" aria-role="option" aria-label="{{option.key}}. {{option.text}}{{option.state === 'correct' ? '，正确答案' : ''}}{{option.state === 'wrong' ? '，已选错误' : ''}}" aria-disabled="{{option.state === 'disabled'}}" bindtap="onTap">
+  <text class="oc-key">{{option.key}}</text>
+  <!-- T4-3 T2-0：可选 rich-text 分支（option.rendered 存在时渲染带拼音的 nodes；不传时行为与原一致） -->
+  <rich-text wx:if="{{option.rendered}}" class="oc-text oc-rich" nodes="{{option.rendered}}"></rich-text>
+  <text wx:else class="oc-text">{{option.text}}</text>
+  <view wx:if="{{option.state === 'correct'}}" class="oc-badge" aria-hidden="true"><view class="lin-icon icon-check"></view></view>
+  <view wx:elif="{{option.state === 'wrong'}}" class="lin-icon icon-close oc-x" aria-hidden="true"></view>
+</view>

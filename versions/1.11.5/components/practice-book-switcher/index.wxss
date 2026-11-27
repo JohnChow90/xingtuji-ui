@@ -1,0 +1,24 @@
+/* 课内练习中枢·统一册选择器 */
+.pbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+}
+.pbs-item {
+  text-align: center;
+  font-size: 26rpx;
+  line-height: 1;
+  padding: 22rpx 0;
+  border-radius: var(--radius-full, 999rpx);
+  background: var(--ui-surface);
+  border: 2rpx solid var(--ui-border);
+  color: var(--ui-text-2);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pbs-item.is-current {
+  background: var(--ui-skin-coral);
+  border-color: var(--ui-primary);
+  color: var(--ui-primary-strong);
+  font-weight: 700;
+}

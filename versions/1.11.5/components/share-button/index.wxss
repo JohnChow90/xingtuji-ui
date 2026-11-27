@@ -1,0 +1,46 @@
+/* share-button：立即分享（宽度撑满卡片内容区；颜色全走主题 token） */
+.sb-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  width: 100%;
+  height: 80rpx;
+  min-height: 80rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: 1;
+  box-sizing: border-box;
+}
+/* 热区外扩：上下 +4rpx 达 88rpx（视觉零位移，a11y 任务 C） */
+.sb-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4rpx;
+  bottom: -4rpx;
+}
+.sb-btn::after { border: none; }
+.sb-line {
+  background: transparent;
+  border: 2rpx solid var(--ui-primary);
+  color: var(--ui-primary);
+}
+.sb-solid {
+  background: var(--gradient-primary);
+  color: var(--ui-surface);
+  box-shadow: var(--shadow-btn);
+}
+.sb-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+.sb-hover {
+  opacity: 0.85;
+  transform: scale(0.98);
+}

@@ -1,0 +1,19 @@
+<bottom-sheet bs="{{bs}}" bind:close="onClose">
+  <!-- 老用户态（防御：权益标记在而缓存缺失误弹墙时展示，正常不可达） -->
+  <view wx:if="{{supporter}}" class="pw-body">
+    <view class="pw-sup">你是「早期支持者」</view>
+    <view class="pw-sup-sub">已为你解锁全部学期 ✅</view>
+    <view class="pw-link" bindtap="onBenefits">查看我的权益</view>
+  </view>
+
+  <!-- 购买态：文案按任务单 §四 定稿（讲结果不讲功能） -->
+  <view wx:else class="pw-body">
+    <view wx:if="{{termLabel}}" class="pw-term">本学期 · {{termLabel}}</view>
+    <view class="pw-line">已免费体验 3 首；解锁后<text class="pw-strong">本学期全部内容可背</text>（课内 + 拓展诗）</view>
+    <view class="pw-price">29 元 · 解锁本学期全部内容 · 买过的学期永久有效</view>
+    <view class="pw-line pw-line-sub">背完即点亮星图，进度、星卡、家长报告全保留；已背会的诗永久保留</view>
+    <app-button class="pw-btn" type="primary" size="lg" block loading="{{paying}}" bind:tap="onBuy">解锁本学期（29 元）</app-button>
+    <view class="pw-fine">内容按学期解锁，不随时间到期；该学期后续新增内容自动包含</view>
+    <view class="pw-link" bindtap="onBenefits">查看我的权益</view>
+  </view>
+</bottom-sheet>

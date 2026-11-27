@@ -1,0 +1,21 @@
+.cle-card {
+  display: flex;
+  align-items: center;
+  /* R4 二轮 U2：margin 归零，区块间距交由页面统一控制（四区块统一 24rpx 节奏） */
+  margin: 0;
+  padding: 26rpx 28rpx;
+  border-radius: 40rpx;
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-light);
+}
+.cle-icon-wrap { margin-right: 22rpx; }
+/* 2026-11-15 图标收口：蓝渐变文字块 → 黏土「背」徽标（ci-bei，金块墨字，与 ci-zi 同族） */
+.cle-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+}
+.cle-info { flex: 1; min-width: 0; }
+.cle-title { font-size: 30rpx; font-weight: 600; color: var(--ui-text); }
+.cle-sub { margin-top: 4rpx; font-size: 22rpx; color: var(--ui-text-2); }
+.cle-arrow { font-size: 40rpx; color: var(--ui-text-3); padding: 0 6rpx; }

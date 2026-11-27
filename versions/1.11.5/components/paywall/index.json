@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "bottom-sheet": "/components/bottom-sheet/index",
+    "app-button": "/components/app-button/index"
+  }
+}

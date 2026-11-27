@@ -1,0 +1,6 @@
+<view class="av av-{{item.skin || 'mint'}} av-{{item.state || 'normal'}}" hover-class="{{item.state === 'normal' ? 'av-press' : 'none'}}" aria-role="button" aria-label="{{item.title}}{{item.state === 'locked' ? '（未解锁）' : ''}}" aria-disabled="{{item.state !== 'normal'}}" bindtap="onTap">
+  <view class="av-art" aria-hidden="true"><view wx:if="{{item.clay}}" class="ci av-clay {{item.clay}}"></view><view wx:else class="ci {{item.icon || 'ci-flower'}}"></view></view>
+  <text class="av-title">{{item.title}}</text>
+  <text wx:if="{{item.sub}}" class="av-sub">{{item.sub}}</text>
+  <view wx:if="{{item.state === 'locked'}}" class="av-lock" aria-hidden="true"><view class="lin-icon icon-lock"></view></view>
+</view>

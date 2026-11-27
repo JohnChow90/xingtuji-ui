@@ -1,0 +1,13 @@
+<view class="sp" aria-role="group" aria-label="本周打卡：连续{{week.streak}}天">
+  <view class="sp-head">
+    <text class="sp-title">{{week.title || '本周打卡'}}</text>
+    <text class="sp-streak">连续 {{week.streak}} 天</text>
+  </view>
+  <view class="sp-grid">
+    <view wx:for="{{week.days}}" wx:key="label" class="sp-cell sp-{{item.state}}" aria-label="周{{item.label}}{{item.state === 'done' ? '已打卡' : (item.state === 'today' ? '今天' : '未到')}}">
+      <text class="sp-day">{{item.label}}</text>
+      <view class="{{item.state === 'done' ? 'lin-icon icon-check' : (item.state === 'off' ? 'ci ci-star is-off' : 'ci ci-star')}}" aria-hidden="true"></view>
+    </view>
+  </view>
+  <text wx:if="{{week.tip}}" class="sp-tip">{{week.tip}}</text>
+</view>

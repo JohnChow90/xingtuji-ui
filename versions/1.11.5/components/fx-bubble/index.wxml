@@ -1,0 +1,5 @@
+<!-- fx-bubble：L2 单题反馈气泡（0.72s 自动淡出后卸载节点，不阻塞、不残留遮挡点击） -->
+<view wx:if="{{text && visible}}" class="fx-bubble {{type}} {{alt ? 'is-b' : 'is-a'}}">
+  <view wx:if="{{type === 'right'}}" class="fx-bubble-icon"></view>
+  <text class="fx-bubble-text">{{text}}</text>
+</view>

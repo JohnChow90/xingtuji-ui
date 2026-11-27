@@ -1,0 +1,8 @@
+/* empty-state — 垂直居中，图标呼吸（M8）可降级 */
+.es{display:flex;flex-direction:column;align-items:center;gap:14rpx;padding:56rpx 32rpx;text-align:center;}
+.es-icon{width:88rpx;height:88rpx;color:var(--ui-muted);animation:es-breathe 1.4s ease-in-out infinite;}
+@keyframes es-breathe{0%,100%{opacity:0.6;}50%{opacity:1;}}
+.es-title{font-size:30rpx;font-weight:600;color:var(--ui-text);}
+.es-desc{font-size:var(--ui-font-sub);color:var(--ui-muted);line-height:1.55;}
+.es-btn{margin-top:8rpx;}
+@media (prefers-reduced-motion: reduce){.es-icon{animation:none;opacity:1;}}

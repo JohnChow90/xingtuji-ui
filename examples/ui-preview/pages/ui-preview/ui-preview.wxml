@@ -1,0 +1,91 @@
+<view class="pv" wx:if="{{allowed}}">
+  <view class="pv-note">xingtuji-ui 组件预览 · v1.11.5 快照 · 全部数据为 mock</view>
+
+  <view class="pv-sec">
+    <view class="pv-h">app-button</view>
+    <view class="pv-row" wx:for="{{btnRows}}" wx:key="title">
+      <text class="pv-lb">{{item.title}}</text>
+      <app-button type="{{item.type}}" size="md" bind:tap="onDemoTap">{{item.text}}</app-button>
+    </view>
+    <view class="pv-row"><text class="pv-lb">禁用 / 加载</text>
+      <app-button type="primary" disabled>开始学习</app-button>
+      <app-button type="primary" loading style="margin-left:16rpx">提交中</app-button>
+    </view>
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">page-header 三态</view>
+    <view class="pv-ph"><page-header title="课内练习" rightText="3/8" /></view>
+    <view class="pv-ph pv-ph-dark"><page-header title="学习中枢" variant="dark" rightText="完成" /></view>
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">task-card 四态 + hero</view>
+    <task-card task="{{taskIdle}}" bind:start="onDemoTap" />
+    <view class="pv-gap"></view>
+    <task-card task="{{taskDoing}}" bind:start="onDemoTap" />
+    <view class="pv-gap"></view>
+    <task-card task="{{taskDone}}" bind:start="onDemoTap" />
+    <view class="pv-gap"></view>
+    <task-card task="{{taskReview}}" bind:start="onDemoTap" />
+    <view class="pv-gap"></view>
+    <task-card task="{{taskHero}}" hero bind:start="onDemoTap" />
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">entry-card 四色皮肤 + 禁用/锁态</view>
+    <view class="pv-grid">
+      <entry-card wx:for="{{entries}}" wx:key="title" item="{{item}}" bind:tap="onDemoTap" />
+    </view>
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">adv-entry 高级探索（D2 v2.2）</view>
+    <view class="pv-col">
+      <adv-entry wx:for="{{advs}}" wx:key="title" item="{{item}}" bind:tap="onDemoTap" />
+    </view>
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">star-progress 打卡日历三态（D3 v2.2）</view>
+    <star-progress wx:for="{{weeks}}" wx:key="key" week="{{item}}" />
+    <view class="pv-gap"></view>
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">option-card 五态</view>
+    <view class="pv-col">
+      <option-card wx:for="{{options}}" wx:key="key" option="{{item}}" bind:tap="onDemoTap" />
+    </view>
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">feedback-panel 四态 + deep</view>
+    <view class="pv-col">
+      <feedback-panel wx:for="{{fbs}}" wx:key="title" fb="{{item}}" bind:retry="onDemoRetry" />
+    </view>
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">empty-state 四态</view>
+    <view class="pv-grid-2">
+      <view class="pv-es" wx:for="{{empties}}" wx:key="title">
+        <empty-state es="{{item}}" bind:action="onDemoTap" />
+      </view>
+    </view>
+  </view>
+
+  <view class="pv-sec">
+    <view class="pv-h">reward-overlay / bottom-sheet</view>
+    <view class="pv-row">
+      <app-button type="primary" bind:tap="onRewardOpen">打开奖励层（4★）</app-button>
+      <app-button type="secondary" bind:tap="onSheetOpen" style="margin-left:16rpx">打开底部面板</app-button>
+    </view>
+  </view>
+</view>
+<reward-overlay rw="{{reward}}" bind:close="onRewardClose" />
+<bottom-sheet bs="{{sheet}}" bind:close="onSheetClose">
+  <view class="serif" style="font-size:30rpx;line-height:2;text-align:center;padding:16rpx 0 32rpx">
+    危楼高百尺，手可摘星辰。\n不敢高声语，恐惊天上人。
+  </view>
+</bottom-sheet>

@@ -1,0 +1,56 @@
+/* brand-transition — R7 UI 焕新过渡（去 Logo）。总轴 5000ms：p1 0–1500/p2 1500–2800/p3 2800–3900/p4 3900– forwards；0.9s 跳过瞬切 p4；reduce-motion 直通；无 Logo/无位图；三卡注入 ci-* 共享图标 */
+.bt-mask{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse at 50% -10%,#1E2F6E 0%,#111B4D 55%,#060B26 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.bt-topline{position:absolute;top:calc(96rpx + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;animation:bt-rise 500ms ease-out 120ms both;}
+.bt-topline text{font-size:24rpx;color:rgba(186,223,245,.75);letter-spacing:6rpx;}
+.bt-phase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;animation:bt-ph 5000ms linear both;}
+.bt-p1{animation-name:bt-p1;}.bt-p2{animation-name:bt-p2;}.bt-p3{animation-name:bt-p3;}.bt-p4{animation-name:bt-p4;}
+@keyframes bt-p1{0%{opacity:0}6%{opacity:1}27%{opacity:1}30%{opacity:0}100%{opacity:0}}
+@keyframes bt-p2{0%,30%{opacity:0}33%{opacity:1}53%{opacity:1}56%,100%{opacity:0}}
+@keyframes bt-p3{0%,56%{opacity:0}59%{opacity:1}75%{opacity:1}78%,100%{opacity:0}}
+@keyframes bt-p4{0%,78%{opacity:0}81%,100%{opacity:1}}
+@keyframes bt-rise{from{opacity:0;transform:translateY(18rpx)}to{opacity:1;transform:translateY(0)}}
+.bt-copy{display:flex;flex-direction:column;align-items:center;margin-top:26rpx;animation:bt-rise 500ms ease-out both;}
+.bt-p1 .bt-copy{animation-delay:150ms}.bt-p2 .bt-copy{animation-delay:1550ms}.bt-p3 .bt-copy{animation-delay:2850ms}.bt-p4 .bt-copy{animation-delay:3950ms}
+.bt-main{font-size:40rpx;font-weight:700;color:#FFF7E9;text-align:center;}
+.bt-sub{font-size:26rpx;color:rgba(186,223,245,.85);margin-top:14rpx;text-align:center;line-height:1.6;}
+.bt-halo{width:300rpx;height:300rpx;border-radius:50%;background:radial-gradient(circle,rgba(245,200,91,.4) 0%,rgba(245,200,91,.12) 45%,rgba(245,200,91,0) 70%);margin-bottom:-64rpx;animation:bt-halo 1400ms ease-in-out 200ms infinite;}
+@keyframes bt-halo{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.12);opacity:.95}}
+.bt-fan{position:relative;width:620rpx;height:460rpx;margin-top:44rpx;}
+.bt-shot{position:absolute;border-radius:20rpx;box-shadow:0 18rpx 44rpx rgba(5,10,24,.55);overflow:hidden;}
+.bt-sky{left:0;top:64rpx;width:250rpx;height:330rpx;background:linear-gradient(160deg,#141E48,#0B1240);animation:bt-in-l 460ms cubic-bezier(.2,.8,.25,1) 1750ms both;}
+.bt-quiz{right:0;top:64rpx;width:250rpx;height:330rpx;background:#FFF7E9;animation:bt-in-r 460ms cubic-bezier(.2,.8,.25,1) 1900ms both;}
+.bt-home{left:50%;top:10rpx;width:280rpx;height:400rpx;margin-left:-140rpx;background:linear-gradient(135deg,#1A244A 0%,#263760 100%);border:3rpx solid rgba(245,200,91,.35);animation:bt-in-c 520ms cubic-bezier(.2,.8,.25,1.08) 1600ms both;z-index:2;}
+@keyframes bt-in-c{0%{opacity:0;transform:scale(.78)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes bt-in-l{0%{opacity:0;transform:translateX(70rpx)}100%{opacity:1;transform:translateX(0)}}
+@keyframes bt-in-r{0%{opacity:0;transform:translateX(-70rpx)}100%{opacity:1;transform:translateX(0)}}
+.bt-sky-s1{left:18%;top:12%;width:96rpx;height:96rpx}.bt-sky-s2{left:58%;top:34%;width:64rpx;height:64rpx;opacity:.85}.bt-sky-s3{left:34%;top:60%;width:48rpx;height:48rpx;opacity:.7}
+.bt-quiz-head{display:flex;align-items:center;gap:12rpx;margin:30rpx 0 0 26rpx;}
+.bt-quiz-ic{width:44rpx;height:44rpx;flex-shrink:0;}
+.bt-quiz .bt-qbar{width:72%;height:16rpx;border-radius:8rpx;background:rgba(29,26,43,.28);}
+.bt-quiz .bt-opt{width:calc(100% - 52rpx);height:44rpx;border-radius:12rpx;background:rgba(29,26,43,.08);border:2rpx solid rgba(29,26,43,.12);margin:18rpx 0 0 26rpx;}
+.bt-home .bt-hero{width:78%;height:150rpx;border-radius:16rpx;background:linear-gradient(160deg,#2E4A8F,#3B2F6E);margin:28rpx auto 0;position:relative;}
+.bt-hero-ic{position:absolute;left:18rpx;top:16rpx;width:44rpx;height:44rpx;}
+.bt-hero-cta{position:absolute;left:18rpx;right:18rpx;bottom:16rpx;height:40rpx;border-radius:999rpx;background:var(--ui-gold);opacity:.92;}
+.bt-home .bt-tile{width:78%;height:56rpx;border-radius:14rpx;background:rgba(255,247,233,.16);margin:18rpx auto 0;}
+.bt-home .bt-tile.short{width:52%}
+.bt-steps{margin-top:44rpx;display:flex;flex-direction:column;align-items:flex-start;}
+.bt-step{display:flex;align-items:center;gap:16rpx;}
+.bt-tick{width:34rpx;height:34rpx;border-radius:50%;background:#F5C85B;position:relative;flex-shrink:0;opacity:.28;transform:scale(.8);}
+.bt-tick.t1{animation:bt-tick 260ms ease-out 2900ms both}.bt-tick.t2{animation:bt-tick 260ms ease-out 3200ms both}
+@keyframes bt-tick{to{opacity:1;transform:scale(1)}}
+.bt-tick::after{content:'';position:absolute;left:9rpx;top:7rpx;width:16rpx;height:9rpx;border-left:4rpx solid #1D1A2B;border-bottom:4rpx solid #1D1A2B;transform:rotate(-45deg);}
+.bt-line{width:4rpx;height:44rpx;background:rgba(245,200,91,.45);margin-left:15rpx;transform:scaleY(0);transform-origin:top;animation:bt-line 300ms ease-out 3050ms both;}
+@keyframes bt-line{to{transform:scaleY(1)}}
+.bt-step-name{font-size:30rpx;font-weight:700;color:#FFF7E9;}
+.bt-step-val{font-size:26rpx;color:rgba(245,200,91,.95);}
+.bt-continue{margin-top:46rpx;padding:24rpx 88rpx;border-radius:999rpx;background:var(--ui-primary);color:#FFFFFF;font-size:32rpx;font-weight:700;box-shadow:0 10rpx 24rpx rgba(29,26,43,.18);animation:bt-rise 500ms ease-out 4150ms both;}
+.bt-continue-hover{transform:scale(.97);opacity:.9;}
+.bt-skip{position:absolute;top:calc(28rpx + env(safe-area-inset-top));left:32rpx;padding:14rpx 34rpx;border-radius:999rpx;background:rgba(145,162,184,.14);border:1rpx solid rgba(186,223,245,.25);color:#BADFF5;font-size:26rpx;opacity:0;pointer-events:none;transition:opacity 240ms ease;}
+.bt-skip.show{opacity:1;pointer-events:auto;}
+.is-jumped .bt-p1,.is-jumped .bt-p2,.is-jumped .bt-p3{display:none;}
+.is-jumped .bt-phase{animation:none;opacity:1;}
+.is-jumped .bt-copy,.is-jumped .bt-continue{animation:none;opacity:1;}
+@media (prefers-reduced-motion: reduce) {
+  .bt-phase,.bt-copy,.bt-sky,.bt-quiz,.bt-home,.bt-tick,.bt-line,.bt-halo,.bt-topline,.bt-continue{animation-duration:.01ms !important;animation-delay:0ms !important;}
+  .bt-skip{transition:none;}
+}
