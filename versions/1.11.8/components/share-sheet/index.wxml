@@ -1,0 +1,39 @@
+<!-- share-sheet：微信原版版式分享面板（把手 + 三图标 + 取消）；点遮罩关闭，面板内 catchtap 阻断 -->
+<view class="ss-overlay" wx:if="{{show}}" bindtap="onClose">
+  <view class="ss-panel" catchtap="noop">
+    <view class="ss-handle"></view>
+
+    <view class="ss-grid">
+      <!-- ① 转发给朋友：open-type=share 走页面既有 onShareAppMessage（零改动） -->
+      <view class="ss-item">
+        <button class="ss-iconbtn ss-as-btn" open-type="share" bindtap="onChat" hover-class="ss-hover">
+          <view class="lin-icon icon-forward ss-ic"></view>
+        </button>
+        <view class="ss-item-text">转发给朋友</view>
+      </view>
+
+      <!-- ② 转发到朋友圈：竖版卡 → 官方图片分享菜单（低版本降级保存+提示） -->
+      <view class="ss-item {{generating ? 'is-loading' : ''}}" catchtap="onPoster">
+        <view class="ss-iconbtn">
+          <view wx:if="{{generating}}" class="ss-spinner"></view>
+          <view wx:else class="ci ci-moments ss-ic"></view>
+        </view>
+        <view class="ss-item-text">{{generating ? '生成中…' : '转发到朋友圈'}}</view>
+      </view>
+
+      <!-- ③ 保存图片：竖版卡 → 相册（隐私协议三分支） -->
+      <view class="ss-item {{generating ? 'is-loading' : ''}}" catchtap="onSave">
+        <view class="ss-iconbtn">
+          <view wx:if="{{generating}}" class="ss-spinner"></view>
+          <view wx:else class="ci ci-save ss-ic"></view>
+        </view>
+        <view class="ss-item-text">{{generating ? '生成中…' : '保存图片'}}</view>
+      </view>
+    </view>
+
+    <view class="ss-cancel" bindtap="onClose">取消</view>
+  </view>
+</view>
+
+<!-- 竖版卡离屏画布（Canvas 2D，540×960 视口内透明层——真机导出失败的老教训） -->
+<canvas type="2d" id="shareCardCanvas" class="ss-canvas"></canvas>

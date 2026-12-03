@@ -1,0 +1,9 @@
+<view class="ph ph-{{variant}}" style="padding-top:calc({{statusBarHeight}}px + {{topExtra}}rpx)">
+  <view class="ph-row">
+    <view wx:if="{{showBack}}" class="ph-back" hover-class="ph-back-press" aria-role="button" aria-label="{{backLabel}}" bindtap="onBack">
+      <view class="lin-icon icon-back ph-back-icon"></view>
+    </view>
+    <text class="ph-title" overflow="{{title.length > 10 ? 'ellipsis' : 'clip'}}">{{title}}</text>
+    <text wx:if="{{rightText}}" class="ph-right">{{rightText}}</text>
+  </view>
+</view>

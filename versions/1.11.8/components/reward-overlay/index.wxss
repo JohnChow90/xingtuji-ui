@@ -1,0 +1,17 @@
+/* reward-overlay — 深空遮罩 + 五角星序列（D7 v2.2）+ 彩带 CSS 元素 ≤24（M6 降级由页面控制） */
+.rw{position:fixed;inset:0;background:var(--ui-overlay);display:flex;align-items:center;justify-content:center;z-index:3000;}
+.rw-card{width:560rpx;max-width:86vw;background:var(--ui-space);border-radius:var(--ui-radius-lg);padding:56rpx 40rpx;display:flex;flex-direction:column;align-items:center;gap:18rpx;box-shadow:var(--ui-shadow-float);animation:rw-in var(--ui-dur-normal) var(--ui-ease);}
+@keyframes rw-in{from{opacity:0;transform:translateY(32rpx) scale(0.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+/* 五角星序列：依次点亮（M6，每颗 180ms） */
+.rw-stars{display:flex;gap:16rpx;margin-bottom:6rpx;}
+.rw-star{width:52rpx;height:52rpx;color:var(--ui-gold);animation:rw-light 180ms var(--ui-ease) backwards;}
+.rw-star-off{color:rgba(255,253,248,0.22);animation:none;}
+@keyframes rw-light{from{opacity:0.2;transform:scale(0.7);}to{opacity:1;transform:scale(1.1);}}
+.rw-title{font-size:var(--ui-font-h2);font-weight:700;color:var(--ui-text-on-space);text-align:center;}
+.rw-sub{font-size:var(--ui-font-sub);color:rgba(248,244,233,0.65);text-align:center;line-height:1.5;}
+.rw-btn{margin-top:14rpx;width:100%;}
+.rw-skip{font-size:var(--ui-font-note);color:rgba(248,244,233,0.45);margin-top:10rpx;}
+@media (prefers-reduced-motion: reduce){
+  .rw-card{animation:none;}
+  .rw-star{animation:none;opacity:1;transform:none;}
+}

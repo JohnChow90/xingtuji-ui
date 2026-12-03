@@ -1,0 +1,23 @@
+/* entry-card — 四色浅底皮肤（--ui-skin-*，只做卡底，文字一律墨色） */
+.ec{position:relative;border-radius:var(--ui-radius-lg);padding:var(--ui-space-l) var(--ui-space-l) var(--ui-space-m);box-sizing:border-box;min-height:176rpx;display:flex;flex-direction:column;align-items:flex-start;box-shadow:var(--ui-shadow-light);transition:transform var(--ui-dur-fast) var(--ui-ease);}
+/* SEO C1-2：url 入口的全覆盖 navigator（真实链接层；点击/爬虫解析都落在 url 上） */
+.ec-nav{position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;border-radius:inherit;}
+.ec-press{transform:scale(0.97);}
+.ec-mint{background:var(--ui-skin-mint);}
+.ec-sky{background:var(--ui-skin-sky);}
+.ec-gold{background:var(--ui-skin-gold);}
+.ec-coral{background:var(--ui-skin-coral);}
+.ec-art{width:72rpx;height:72rpx;border-radius:var(--ui-radius-md);background:rgba(255,253,248,0.85);display:flex;align-items:center;justify-content:center;margin-bottom:var(--ui-space-s);overflow:hidden;}
+.ec-art .lin-icon{width:40rpx;height:40rpx;color:var(--ui-primary);}
+/* 黏土插画（clay-* 来自 styles/ui-v2-clay.wxss）：填满艺术框，比线性 icon 更大更暖 */
+.ec-clay{width:56rpx;height:56rpx;}
+.ec-title{font-size:var(--ui-font-body);font-weight:600;color:var(--ui-text);line-height:1.4;}
+.ec-sub{font-size:var(--ui-font-note);color:rgba(29,26,43,0.62);margin-top:2rpx;line-height:1.45;}
+.ec-chip{font-size:20rpx;font-weight:600;color:rgba(29,26,43,0.75);background:rgba(255,253,248,0.85);border-radius:99rpx;padding:4rpx 16rpx;margin-top:var(--ui-space-s);}
+/* 禁用：降透明（文字仍墨色） */
+.ec-disabled{opacity:0.45;}
+/* 锁态：右上角锁 icon，不可点 */
+.ec-locked{opacity:0.72;}
+.ec-lock{position:absolute;top:14rpx;right:14rpx;width:32rpx;height:32rpx;}
+.ec-lock .lin-icon{width:26rpx;height:26rpx;color:var(--ui-muted);}
+@media (prefers-reduced-motion: reduce){.ec-press{transform:none;}}

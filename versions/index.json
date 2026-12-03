@@ -2,8 +2,20 @@
   "repo": "JohnChow90/xingtuji-ui",
   "description": "Versioned UI component snapshots of the Xingtuji WeChat Mini Program",
   "license": "MIT",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-03",
   "versions": [
+    {
+      "version": "1.11.8",
+      "status": "released",
+      "path": "versions/1.11.8",
+      "sourceRepository": "JohnChow90/primary-study-assistant",
+      "sourceRef": "177dfee",
+      "sourceCommit": "177dfeea06c4aefc88311b7a195064638e8f45d4",
+      "buildTag": "v-32688a6",
+      "componentCount": 24,
+      "fileCount": 131,
+      "totalBytes": 690153
+    },
     {
       "version": "1.11.6",
       "status": "submitted",

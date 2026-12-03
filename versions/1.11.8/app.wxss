@@ -1,0 +1,804 @@
+@import "styles/ui-v2-tokens.wxss";
+@import "styles/ui-v2-clay.wxss";
+@import "styles/ui-v2-clay-icons.wxss";
+
+/* 伴学小程序 — Brand CSS */
+/* Primary: warm orange | Secondary: sky blue | White background | Child-friendly */
+/* 主题系统：颜色 token 定义在每页根容器的主题类（.theme-warm/.theme-tianshui/.theme-qunqing）上，
+   运行时通过根节点 theme-{{themeId}} 切换；page 只保留通用底座（字体/尺寸/圆角/间距/中性阴影/紫色系） */
+
+/* ============================================================
+   主题色板（四套，共用同一 token 名，只改色值）
+   --color-background 在所有主题恒为 #FFFFFF（渐变卡白字依赖，不可改主题色）
+   ============================================================ */
+
+/* ---------- 暖橙（默认，免费） ---------- */
+.theme-warm {
+  --color-primary: #FF6B35;
+  --color-primary-light: #FFB26B;
+  --color-primary-lighter: #FFF1E9;
+  --color-primary-dark: #E8541F;
+
+  --color-secondary: #5BB8F5;
+  --color-secondary-light: #A0D8FF;
+  --color-secondary-lighter: #E8F4FF;
+  --color-secondary-dark: #3A9AE0;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F3F1ED;
+  --color-surface-elevated: #FFFFFF;
+
+  --color-text-primary: #211E1A;
+  --color-text-secondary: #6B6459;
+  --color-text-hint: #B7B0A6;
+  --color-sepia: #5D4037;
+
+  --color-border: #ECE7E0;
+  --color-divider: #F0ECE6;
+  --color-neutral: #F0EDE8;
+  --color-neutral-soft: #F1EDE8;
+
+  --state-success: #2FA37E;
+  --state-warning: #FFC107;
+  --state-error: #E05B4E;
+  --state-info: #5BB8F5;
+  --state-success-bg: #E6F5EF;
+  --state-success-border: rgba(47, 163, 126, 0.3);
+  --state-error-bg: #FCEAE8;
+  --state-error-border: rgba(224, 91, 78, 0.3);
+  --state-warning-bg: #FFF8E1;
+  --state-info-bg: #E8F4FF;
+
+  --color-star: #FFD54F;
+  --color-star-light: #FFF8E1;
+  --color-progress-dot-active: #FF6B35;
+  --color-progress-dot-inactive: #E0D8D0;
+
+  /* 当前解锁阶梯卡（浅橙强调） */
+  --color-primary-card-border: #FFC7AC;
+  --color-primary-card-bg: linear-gradient(180deg, #FFFBF8, #FFF5EE);
+  --shadow-primary-soft: 0 10rpx 26rpx rgba(255, 107, 53, 0.10);
+
+  /* 品牌渐变（统一按钮主色） */
+  --gradient-primary: linear-gradient(135deg, #FF8A3D 0%, #FF6B35 100%);
+  --gradient-primary-soft: linear-gradient(135deg, #FFF1E9 0%, #FFB26B 100%);
+  --gradient-secondary: linear-gradient(135deg, #5BB8F5 0%, #3A9AE0 100%);
+
+  --shadow-btn: 0 10rpx 22rpx rgba(255, 107, 53, 0.28);
+  --shadow-btn-secondary: 0 4rpx 12rpx rgba(91, 184, 245, 0.30);
+  /* 主题光晕（keyframes 动画内的脉冲环用，随主题变色） */
+  --glow-primary: rgba(255, 107, 53, 0.5);
+}
+
+/* ---------- 天水碧·清溪（付费，青绿主色 + 月白宣纸底） ---------- */
+.theme-tianshui {
+  --color-primary: #2E9E8F;
+  --color-primary-light: #5BB5A8;
+  --color-primary-lighter: #E0F2EF;
+  --color-primary-dark: #1F7F73;
+
+  --color-secondary: #6BBF8A;
+  --color-secondary-light: #A9D8C0;
+  --color-secondary-lighter: #E4F4EA;
+  --color-secondary-dark: #4E9E6E;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F3F7F4;
+  --color-surface-elevated: #FBFDFB;
+
+  --color-text-primary: #20312E;
+  --color-text-secondary: #5F6C68;
+  --color-text-hint: #A9B4B0;
+  --color-sepia: #3B4F4A;
+
+  --color-border: #DCE8E3;
+  --color-divider: #E7F0EC;
+  --color-neutral: #EDF3F0;
+  --color-neutral-soft: #F0F5F2;
+
+  --state-success: #4E9E6E;
+  --state-warning: #E8B83A;
+  --state-error: #C0504A;
+  --state-info: #4E8F9E;
+  --state-success-bg: #E6F5EF;
+  --state-success-border: rgba(78, 158, 110, 0.3);
+  --state-error-bg: #FBE9E7;
+  --state-error-border: rgba(192, 80, 74, 0.3);
+  --state-warning-bg: #FFF8E1;
+  --state-info-bg: #E0F2EF;
+
+  --color-star: #E8A33D;
+  --color-star-light: #FBF0DC;
+  --color-progress-dot-active: #2E9E8F;
+  --color-progress-dot-inactive: #D8E4DF;
+
+  --color-primary-card-border: #A6D6CC;
+  --color-primary-card-bg: linear-gradient(180deg, #FBFDFB, #EFF7F3);
+  --shadow-primary-soft: 0 10rpx 26rpx rgba(46, 158, 143, 0.10);
+
+  --gradient-primary: linear-gradient(135deg, #46B3A4 0%, #2E9E8F 100%);
+  --gradient-primary-soft: linear-gradient(135deg, #E0F2EF 0%, #B8DCD3 100%);
+  --gradient-secondary: linear-gradient(135deg, #6BBF8A 0%, #4E9E6E 100%);
+
+  --shadow-btn: 0 10rpx 22rpx rgba(46, 158, 143, 0.28);
+  --shadow-btn-secondary: 0 4rpx 12rpx rgba(107, 191, 138, 0.30);
+  --glow-primary: rgba(46, 158, 143, 0.5);
+}
+
+/* ---------- 群青·夜海（付费，深蓝主色 + 清冷知识感） ---------- */
+.theme-qunqing {
+  --color-primary: #1772B4;
+  --color-primary-light: #4E9BCB;
+  --color-primary-lighter: #E2F0FA;
+  --color-primary-dark: #0F5790;
+
+  --color-secondary: #4E9BB8;
+  --color-secondary-light: #A0D3E8;
+  --color-secondary-lighter: #E8F4FB;
+  --color-secondary-dark: #2F7FA0;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F1F5F8;
+  --color-surface-elevated: #FBFDFE;
+
+  --color-text-primary: #1F2D3A;
+  --color-text-secondary: #586672;
+  --color-text-hint: #A3AEB7;
+  --color-sepia: #3A4A57;
+
+  --color-border: #DCE6ED;
+  --color-divider: #E6EDF2;
+  --color-neutral: #EDF2F6;
+  --color-neutral-soft: #F0F5F8;
+
+  --state-success: #2FA37E;
+  --state-warning: #E8B83A;
+  --state-error: #D9534F;
+  --state-info: #4E9BB8;
+  --state-success-bg: #E6F5EF;
+  --state-success-border: rgba(47, 163, 126, 0.3);
+  --state-error-bg: #FCEAE8;
+  --state-error-border: rgba(217, 83, 79, 0.3);
+  --state-warning-bg: #FFF8E1;
+  --state-info-bg: #E2F0FA;
+
+  --color-star: #D9A441;
+  --color-star-light: #FBF0DC;
+  --color-progress-dot-active: #1772B4;
+  --color-progress-dot-inactive: #D8E2EA;
+
+  --color-primary-card-border: #A6CBE8;
+  --color-primary-card-bg: linear-gradient(180deg, #FBFDFE, #EFF5FA);
+  --shadow-primary-soft: 0 10rpx 26rpx rgba(23, 114, 180, 0.10);
+
+  --gradient-primary: linear-gradient(135deg, #2E8CC6 0%, #1772B4 100%);
+  --gradient-primary-soft: linear-gradient(135deg, #E2F0FA 0%, #B8DCF2 100%);
+  --gradient-secondary: linear-gradient(135deg, #4E9BB8 0%, #2F7FA0 100%);
+
+  --shadow-btn: 0 10rpx 22rpx rgba(23, 114, 180, 0.28);
+  --shadow-btn-secondary: 0 4rpx 12rpx rgba(78, 155, 184, 0.30);
+  --glow-primary: rgba(23, 114, 180, 0.5);
+}
+
+/* ---------- 茶红·陈香（免费池第二套，书卷沉稳；色板见《UI备选方案_传统色天水碧》第八节） ---------- */
+.theme-chahong {
+  --color-primary: #B54A45;
+  --color-primary-light: #C97770;
+  --color-primary-lighter: #F6E4E1;
+  --color-primary-dark: #8E3734;
+
+  --color-secondary: #C9A063;
+  --color-secondary-light: #D8BC8F;
+  --color-secondary-lighter: #F5EDDC;
+  --color-secondary-dark: #A98144;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F7F1EC;
+  --color-surface-elevated: #FDFBF8;
+
+  --color-text-primary: #3B2E2A;
+  --color-text-secondary: #716159;
+  --color-text-hint: #B5A79E;
+  --color-sepia: #5A443E;
+
+  --color-border: #EAE0D8;
+  --color-divider: #F0E9E2;
+  --color-neutral: #F4EEE8;
+  --color-neutral-soft: #F6F0EB;
+
+  --state-success: #4E9E6E;
+  --state-warning: #E8B83A;
+  --state-error: #C0504A;
+  --state-info: #A98144;
+  --state-success-bg: #E6F5EF;
+  --state-success-border: rgba(78, 158, 110, 0.3);
+  --state-error-bg: #FBE9E7;
+  --state-error-border: rgba(192, 80, 74, 0.3);
+  --state-warning-bg: #FFF8E1;
+  --state-info-bg: #F5EDDC;
+
+  --color-star: #C9A063;
+  --color-star-light: #F5EDDC;
+  --color-progress-dot-active: #B54A45;
+  --color-progress-dot-inactive: #E8DCD1;
+
+  /* 当前解锁阶梯卡（浅茶红强调） */
+  --color-primary-card-border: #E0C3BD;
+  --color-primary-card-bg: linear-gradient(180deg, #FDFBF8, #F7ECE9);
+  --shadow-primary-soft: 0 10rpx 26rpx rgba(181, 74, 69, 0.10);
+
+  /* 品牌渐变（统一按钮主色） */
+  --gradient-primary: linear-gradient(135deg, #C97770 0%, #B54A45 100%);
+  --gradient-primary-soft: linear-gradient(135deg, #F6E4E1 0%, #E3C4BE 100%);
+  --gradient-secondary: linear-gradient(135deg, #C9A063 0%, #A98144 100%);
+
+  --shadow-btn: 0 10rpx 22rpx rgba(181, 74, 69, 0.28);
+  --shadow-btn-secondary: 0 4rpx 12rpx rgba(201, 160, 99, 0.30);
+  --glow-primary: rgba(181, 74, 69, 0.5);
+}
+
+/* ---------- 通用底座（不随主题变） ---------- */
+page {
+  --color-purple: #9C27B0;
+  --color-purple-dark: #7B1FA2;
+  --color-purple-deep: #6A1B9A;
+  --color-purple-lighter: #F3E5F5;
+
+  --font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+
+  --font-size-xs: 20rpx;
+  --font-size-sm: 24rpx;
+  --font-size-base: 28rpx;
+  --font-size-md: 32rpx;
+  --font-size-lg: 40rpx;
+  --font-size-xl: 48rpx;
+  --font-size-2xl: 56rpx;
+  --font-size-3xl: 64rpx;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-base: 32rpx;
+  --space-lg: 40rpx;
+  --space-xl: 48rpx;
+  --space-2xl: 64rpx;
+  --space-3xl: 80rpx;
+
+  --radius-sm: 16rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
+  --radius-xl: 40rpx;
+  --radius-full: 9999rpx;
+
+  --shadow-card: 0 10rpx 30rpx rgba(32, 29, 26, 0.05);
+  --shadow-elevated: 0 8rpx 24rpx rgba(32, 29, 26, 0.04);
+  --shadow-float: 0 16rpx 64rpx rgba(32, 29, 26, 0.12);
+
+  /* 图标尺寸（统一视觉网格） */
+  --icon-xs: 24rpx;
+  --icon-sm: 32rpx;
+  --icon-md: 40rpx;
+  --icon-lg: 48rpx;
+  --icon-xl: 64rpx;
+
+  /* 按钮高度 */
+  --btn-height-sm: 56rpx;
+  --btn-height-md: 80rpx;
+  --btn-height-lg: 96rpx;
+
+  /* 卡片间距 */
+  --card-gap-xs: 8rpx;
+  --card-gap-sm: 16rpx;
+  --card-gap-md: 24rpx;
+  --card-gap-lg: 32rpx;
+
+  /* 底色兜底：各页根容器均自带主题化背景，page 只作极端兜底（白色） */
+  background-color: #FFFFFF;
+  color: #211E1A;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  box-sizing: border-box;
+}
+
+/* 拼音注音样式：自定义 annotated 单元，拼音在上、汉字在下，严格居中对齐 */
+.annotated {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0 4rpx;
+  vertical-align: text-bottom;
+}
+.annotated .py {
+  font-size: 24rpx;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  font-family: -apple-system, 'PingFang SC', sans-serif;
+  padding-bottom: 4rpx;
+  text-align: center;
+  white-space: nowrap;
+}
+.annotated .hz {
+  font-size: inherit;
+  line-height: inherit;
+  text-align: center;
+}
+
+/* 全局 button 重置：消除微信小程序默认 padding/min-height/边框导致的文字偏移 */
+button {
+  padding: 0;
+  margin: 0;
+  min-height: auto;
+  line-height: 1;
+}
+button::after {
+  border: none;
+}
+
+/* ---------- 吉祥物星宝 Mascot ---------- */
+.mascot-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.mascot-body {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFB87A, #FF8C42, #E07030);
+  position: relative;
+  flex-shrink: 0;
+  animation: mascot-float 3s ease-in-out infinite;
+}
+.mascot-eye {
+  position: absolute;
+  width: 10rpx;
+  height: 12rpx;
+  background: #2D2D2D;
+  border-radius: 50%;
+  top: 28rpx;
+}
+.mascot-eye.left { left: 22rpx; }
+.mascot-eye.right { right: 22rpx; }
+.mascot-eye::after {
+  content: '';
+  position: absolute;
+  width: 4rpx;
+  height: 4rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+  top: 1rpx;
+  right: 1rpx;
+}
+.mascot-mouth {
+  position: absolute;
+  width: 20rpx;
+  height: 10rpx;
+  border-bottom: 4rpx solid #E07030;
+  border-radius: 0 0 20rpx 20rpx;
+  bottom: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.mascot-blush {
+  position: absolute;
+  width: 14rpx;
+  height: 8rpx;
+  background: rgba(255, 140, 66, 0.3);
+  border-radius: 50%;
+  top: 38rpx;
+}
+.mascot-blush.left { left: 10rpx; }
+.mascot-blush.right { right: 10rpx; }
+.mascot-ray {
+  position: absolute;
+  width: 12rpx;
+  height: 12rpx;
+  background: rgba(255, 140, 66, 0.3);
+  border-radius: 50%;
+}
+.mascot-ray:nth-child(1) { top: -8rpx; left: 50%; transform: translateX(-50%); }
+.mascot-ray:nth-child(2) { bottom: 50%; left: -8rpx; }
+.mascot-ray:nth-child(3) { bottom: 50%; right: -8rpx; }
+.mascot-ray:nth-child(4) { top: 10rpx; left: -4rpx; width: 8rpx; height: 8rpx; }
+.mascot-ray:nth-child(5) { top: 10rpx; right: -4rpx; width: 8rpx; height: 8rpx; }
+
+.mascot-bubble {
+  padding: 12rpx 20rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx 16rpx 16rpx 4rpx;
+  box-shadow: var(--shadow-card);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  position: relative;
+}
+.mascot-bubble::before {
+  content: '';
+  position: absolute;
+  left: -8rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 8rpx solid transparent;
+  border-right-color: #FFFFFF;
+  border-left: 0;
+}
+.mascot-bubble strong {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- 全局动画 ---------- */
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8rpx); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8rpx rgba(255, 140, 66, 0.3); }
+  50% { box-shadow: 0 0 20rpx rgba(255, 140, 66, 0.6); }
+}
+@keyframes bounce-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.08); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10rpx); }
+  40% { transform: translateX(10rpx); }
+  60% { transform: translateX(-6rpx); }
+  80% { transform: translateX(6rpx); }
+}
+@keyframes star-pop {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+}
+@keyframes flame-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+/* ===== 即时激励动效（2026-10-01）===== */
+@keyframes fxCardIn { 0%{transform:scale(.88) translateY(16rpx);opacity:0} 60%{transform:scale(1.02) translateY(0);opacity:1} 100%{transform:scale(1);opacity:1} }
+@keyframes fxStarPop { 0%{transform:scale(0);opacity:0} 60%{transform:scale(1.12);opacity:1} 100%{transform:scale(1);opacity:1} }
+@keyframes fxRing { 0%{transform:scale(.8);opacity:.55} 100%{transform:scale(1.25);opacity:0} }
+@keyframes fxFadeUp { from{opacity:0;transform:translateY(12rpx)} to{opacity:1;transform:translateY(0)} }
+@keyframes fxStaggerIn { from{opacity:0;transform:translateY(10rpx)} to{opacity:1;transform:translateY(0)} }
+@keyframes fxOptPop { 0%{transform:scale(1)} 50%{transform:scale(1.03)} 100%{transform:scale(1)} }
+@keyframes fxOptShake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6rpx)} 40%{transform:translateX(6rpx)} 60%{transform:translateX(-4rpx)} 80%{transform:translateX(4rpx)} }
+/* 气泡：a/b 两套同值，交替触发实现重播 */
+@keyframes fxBubbleA { 0%{opacity:0;transform:translate(-50%,10rpx) scale(.94)} 16%{opacity:1;transform:translate(-50%,0) scale(1)} 72%{opacity:1} 100%{opacity:0;transform:translate(-50%,-8rpx) scale(1)} }
+@keyframes fxBubbleB { 0%{opacity:0;transform:translate(-50%,10rpx) scale(.94)} 16%{opacity:1;transform:translate(-50%,0) scale(1)} 72%{opacity:1} 100%{opacity:0;transform:translate(-50%,-8rpx) scale(1)} }
+/* ⚠️ 2026-10-01 四轮改版（平野拍板，照此实现）：**不画礼花筒本体**，只保留喷出来的礼花（卷曲小彩带）+ 起爆点一小团亮光 */
+/* 起爆亮光：彩带从屏幕左右下角喷出时有出处，不是凭空出现 */
+@keyframes fxSideFlash {
+  0%,3%{opacity:0;transform:scale(.3)} 8%{opacity:.95;transform:scale(1.35)}
+  15%{opacity:.7;transform:scale(1)} 26%{opacity:0;transform:scale(.75)} 100%{opacity:0}
+}
+/* 卷曲小彩带：8 套预设轨迹，**向上**翻滚喷射（单条 48–60rpx，行程 600–1130rpx，翻滚 1.5 圈左右，2s 内结束） */
+@keyframes fxCurl1 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(-28rpx,-600rpx) rotate(220deg)} 100%{opacity:0;transform:translate(-92rpx,-784rpx) rotate(560deg)} }
+@keyframes fxCurl2 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(68rpx,-536rpx) rotate(-200deg)} 100%{opacity:0;transform:translate(192rpx,-692rpx) rotate(-520deg)} }
+@keyframes fxCurl3 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(-116rpx,-660rpx) rotate(240deg)} 100%{opacity:0;transform:translate(-264rpx,-856rpx) rotate(600deg)} }
+@keyframes fxCurl4 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(128rpx,-620rpx) rotate(-230deg)} 100%{opacity:0;transform:translate(300rpx,-808rpx) rotate(-580deg)} }
+@keyframes fxCurl5 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(-4rpx,-712rpx) rotate(260deg)} 100%{opacity:0;transform:translate(-28rpx,-940rpx) rotate(640deg)} }
+@keyframes fxCurl6 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(96rpx,-680rpx) rotate(-250deg)} 100%{opacity:0;transform:translate(216rpx,-892rpx) rotate(-620deg)} }
+@keyframes fxCurl7 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(-76rpx,-464rpx) rotate(200deg)} 100%{opacity:0;transform:translate(-192rpx,-584rpx) rotate(520deg)} }
+@keyframes fxCurl8 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(44rpx,-500rpx) rotate(-210deg)} 100%{opacity:0;transform:translate(104rpx,-644rpx) rotate(-540deg)} }
+/* 💯：满分档专属，渲染在**庆祝动效层**（不是弹窗里），居中偏上，停留 5s 后淡出 */
+@keyframes fxHundredIn {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-14deg)}
+  62%{opacity:1;transform:translate(-50%,-50%) scale(1.14) rotate(4deg)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+}
+@keyframes fxHundredOut { 0%{opacity:1;transform:translate(-50%,-50%) scale(1)} 100%{opacity:0;transform:translate(-50%,-58%) scale(1.06)} }
+/* 烟花（**仅 5★ 满分**）：上升光尾 + 中心闪光 + 8 个向上偏的光点。
+   5 秒 4 波不用 JS：一次 keyframes 里前 56%（≈700ms）完成「扩散 → 淡出」，后 44% 保持透明，
+   外层用 `animation-iteration-count: 4` + `animation-duration: 1250ms` 循环 4 次 = 精确 5s（4 波），**播完停止、不无限循环**。 */
+@keyframes fwRise { 0%{opacity:0;transform:translateY(76rpx) scaleY(.35)} 14%{opacity:1} 56%{opacity:0;transform:translateY(-8rpx) scaleY(1)} 100%{opacity:0;transform:translateY(-8rpx) scaleY(1)} }
+@keyframes fwCore { 0%{opacity:0;transform:scale(.35)} 10%{opacity:1;transform:scale(.9)} 56%{opacity:0;transform:scale(1.6)} 100%{opacity:0;transform:scale(1.6)} }
+@keyframes fwSpark1 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(0,-172rpx) scale(.35)} 100%{opacity:0;transform:translate(0,-172rpx) scale(.35)} }
+@keyframes fwSpark2 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(-116rpx,-116rpx) scale(.35)} 100%{opacity:0;transform:translate(-116rpx,-116rpx) scale(.35)} }
+@keyframes fwSpark3 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(116rpx,-116rpx) scale(.35)} 100%{opacity:0;transform:translate(116rpx,-116rpx) scale(.35)} }
+@keyframes fwSpark4 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(-168rpx,-28rpx) scale(.35)} 100%{opacity:0;transform:translate(-168rpx,-28rpx) scale(.35)} }
+@keyframes fwSpark5 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(168rpx,-28rpx) scale(.35)} 100%{opacity:0;transform:translate(168rpx,-28rpx) scale(.35)} }
+@keyframes fwSpark6 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(-68rpx,-156rpx) scale(.35)} 100%{opacity:0;transform:translate(-68rpx,-156rpx) scale(.35)} }
+@keyframes fwSpark7 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(68rpx,-156rpx) scale(.35)} 100%{opacity:0;transform:translate(68rpx,-156rpx) scale(.35)} }
+@keyframes fwSpark8 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(0,-84rpx) scale(.35)} 100%{opacity:0;transform:translate(0,-84rpx) scale(.35)} }
+
+.fx-l1-card { animation: fxCardIn 420ms cubic-bezier(.22,.68,.24,1.03) both; }
+.fx-l1-item { animation: fxStaggerIn 280ms cubic-bezier(.22,.68,.24,1.03) both; }
+.fx-l1-star { animation: fxStarPop 320ms cubic-bezier(.22,.68,.24,1.03) both; }
+.fx-l1-ring { animation: fxRing 600ms ease-out both; }
+.fx-l1-curl { animation-duration: 1000ms; animation-timing-function: cubic-bezier(.16,.62,.3,1); animation-fill-mode: both; }
+.fx-l1-flash { animation: fxSideFlash 2000ms ease-out both; }
+.fx-l1-spark { animation-duration: 1250ms; animation-iteration-count: 4; animation-timing-function: ease-out; animation-fill-mode: both; }
+.fx-l1-core  { animation: fwCore 1250ms ease-out 4 both; }
+.fx-l1-100 {
+  position: absolute; left: 50%; top: 21%; width: 176rpx; height: 176rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 128rpx; line-height: 1;
+  background: #fff; z-index: 5; box-shadow: 0 20rpx 56rpx rgba(0,0,0,.18), 0 0 0 12rpx rgba(255,255,255,.45);
+  animation: fxHundredIn 500ms cubic-bezier(.22,.68,.24,1.03) 250ms both, fxHundredOut 600ms ease 4900ms both;
+}
+.fx-l2-opt-pop { animation: fxOptPop 260ms cubic-bezier(.22,.68,.24,1.03) both; }
+.fx-l2-opt-shake { animation: fxOptShake 300ms ease-out both; }
+
+/* ---------- 卡片按压效果 ---------- */
+.card-press:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+/* ---------- 图标标签（WXML中用text替代Lucide） ---------- */
+.icon-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  font-size: 24rpx;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+.icon-tag.orange {
+  background: var(--color-primary-lighter);
+  color: var(--color-primary);
+}
+.icon-tag.blue {
+  background: var(--color-secondary-lighter);
+  color: var(--color-secondary-dark);
+}
+.icon-tag.green {
+  background: var(--state-success-bg);
+  color: var(--state-success);
+}
+.icon-tag.gray {
+  background: var(--color-divider);
+  color: var(--color-text-hint);
+}
+
+/* ---------- 成就徽章 ---------- */
+.badge-icon-wrap {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 8rpx;
+}
+.badge-icon-wrap.unlocked {
+  background: var(--color-primary-lighter);
+  color: var(--color-primary);
+}
+.badge-icon-wrap.locked {
+  background: var(--color-divider);
+  color: var(--color-text-hint);
+}
+
+/* ============================================================
+   公共组件样式库（全局 class，所有页面可直接使用）
+   ============================================================ */
+
+/* ---------- app-button 主/次/禁用/loading 四态按钮 ---------- */
+.app-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32rpx;
+  height: var(--btn-height-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  border: none;
+  box-sizing: border-box;
+}
+.app-btn::after { border: none; }
+.app-btn.primary {
+  background: var(--gradient-primary);
+  color: var(--color-background);
+  box-shadow: var(--shadow-btn);
+}
+.app-btn.secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+}
+.app-btn.ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+.app-btn.disabled,
+.app-btn[disabled] {
+  background: var(--color-divider);
+  color: var(--color-text-hint);
+  box-shadow: none;
+  border: none;
+}
+.app-btn.loading {
+  opacity: 0.7;
+}
+.app-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* ---------- state-dot 进度点三态 ---------- */
+.state-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.state-dot.completed {
+  background-color: var(--color-progress-dot-active);
+}
+.state-dot.in_progress {
+  background: linear-gradient(90deg, var(--color-progress-dot-active) 50%, var(--color-progress-dot-inactive) 50%);
+}
+.state-dot.not_started {
+  background-color: var(--color-progress-dot-inactive);
+}
+
+/* ---------- section-card 内容分区卡片 ---------- */
+.section-card {
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+  padding: 32rpx;
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--card-gap-md);
+}
+.section-title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* ---------- badge 类型/状态小标签 ---------- */
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+}
+.app-badge.primary {
+  background: var(--color-primary-lighter);
+  color: var(--color-primary);
+}
+.app-badge.secondary {
+  background: var(--color-secondary-lighter);
+  color: var(--color-secondary-dark);
+}
+.app-badge.success {
+  background: var(--state-success-bg);
+  color: var(--state-success);
+}
+.app-badge.warning {
+  background: var(--state-warning-bg);
+  color: var(--state-warning);
+}
+
+/* ---------- empty-state / loading-skeleton 空态与加载 ---------- */
+.app-empty-state {
+  text-align: center;
+  padding: 80rpx 32rpx;
+  color: var(--color-text-hint);
+  font-size: var(--font-size-sm);
+}
+.app-empty-state .empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+  opacity: 0.4;
+}
+.app-loading {
+  text-align: center;
+  padding: 80rpx 32rpx;
+  color: var(--color-text-hint);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- result-banner 答题正确/错误反馈 ---------- */
+.result-banner {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 24rpx 32rpx;
+  border-radius: var(--radius-md);
+  margin: 16rpx 0;
+  font-size: var(--font-size-base);
+}
+.result-banner.correct {
+  background: var(--state-success-bg);
+  border: 2rpx solid var(--state-success-border);
+  color: var(--state-success);
+}
+.result-banner.wrong {
+  background: var(--state-error-bg);
+  border: 2rpx solid var(--state-error-border);
+  color: var(--state-error);
+}
+.result-banner .result-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+.result-banner.correct .result-icon {
+  background: var(--state-success);
+  color: var(--color-background);
+}
+.result-banner.wrong .result-icon {
+  background: var(--state-error);
+  color: var(--color-background);
+}
+/* ---------- 线性图标系统（SVG data URI + mask，随 currentColor 变色） ---------- */
+.lin-icon{display:inline-block;width:var(--icon-md);height:var(--icon-md);background-color:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:center;mask-position:center;flex-shrink:0;}
+.icon-back{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTE1IDE4LTYtNiA2LTYiLz48L3N2Zz4=");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTE1IDE4LTYtNiA2LTYiLz48L3N2Zz4=");}
+.icon-close{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE4IDYgNiAxOE02IDZsMTIgMTIiLz48L3N2Zz4=");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE4IDYgNiAxOE02IDZsMTIgMTIiLz48L3N2Zz4=");}
+.icon-forward{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTUgMTQgMjAgOSAxNSA0Ii8+PHBhdGggZD0iTTQgMjB2LTdhNCA0IDAgMCAxIDQtNGgxMiIvPjwvc3ZnPg==");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTUgMTQgMjAgOSAxNSA0Ii8+PHBhdGggZD0iTTQgMjB2LTdhNCA0IDAgMCAxIDQtNGgxMiIvPjwvc3ZnPg==");}
+.icon-more{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTIiIGN5PSI1IiByPSIxLjYiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxLjYiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjE5IiByPSIxLjYiLz48L3N2Zz4=");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTIiIGN5PSI1IiByPSIxLjYiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxLjYiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjE5IiByPSIxLjYiLz48L3N2Zz4=");}
+.icon-play{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYgNGwxNCA4LTE0IDh6Ii8+PC9zdmc+");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYgNGwxNCA4LTE0IDh6Ii8+PC9zdmc+");}
+.icon-pause{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNiIgeT0iNCIgd2lkdGg9IjQiIGhlaWdodD0iMTYiIHJ4PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjQiIHdpZHRoPSI0IiBoZWlnaHQ9IjE2IiByeD0iMSIvPjwvc3ZnPg==");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNiIgeT0iNCIgd2lkdGg9IjQiIGhlaWdodD0iMTYiIHJ4PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjQiIHdpZHRoPSI0IiBoZWlnaHQ9IjE2IiByeD0iMSIvPjwvc3ZnPg==");}
+.icon-check{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDYgOSAxN2wtNS01Ii8+PC9zdmc+");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDYgOSAxN2wtNS01Ii8+PC9zdmc+");}
+.icon-lock{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3Qgd2lkdGg9IjE4IiBoZWlnaHQ9IjExIiB4PSIzIiB5PSIxMSIgcng9IjIiIHJ5PSIyIi8+PHBhdGggZD0iTTcgMTFWN2E1IDUgMCAwIDEgMTAgMHY0Ii8+PC9zdmc+");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3Qgd2lkdGg9IjE4IiBoZWlnaHQ9IjExIiB4PSIzIiB5PSIxMSIgcng9IjIiIHJ5PSIyIi8+PHBhdGggZD0iTTcgMTFWN2E1IDUgMCAwIDEgMTAgMHY0Ii8+PC9zdmc+");}
+.icon-chevron-right{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTkgMTggNi02LTYtNiIvPjwvc3ZnPg==");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTkgMTggNi02LTYtNiIvPjwvc3ZnPg==");}
+
+/* ===== R4 四轮 X2：学生字符头像四色底板（s1→gold / s2→mint / s3→sky / s4→coral；页面共用，与
+   Identity.getStudentAvatar 的 STUDENT_SKINS 顺序一致；各页自带尺寸/字号类） ===== */
+.student-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-ink);
+  font-weight: 700;
+}
+.student-avatar-gold { background: var(--ui-skin-gold); }
+.student-avatar-mint { background: var(--ui-skin-mint); }
+.student-avatar-sky { background: var(--ui-skin-sky); }
+.student-avatar-coral { background: var(--ui-skin-coral); }
+
+
+/* ============================================================
+   页面入场动效（经典诵读列表同款：-8px 上移淡入，320ms）
+   用法：页面根节点挂 enter-run-a / enter-run-b（onShow 里交替翻转实现重播），
+        参与入场的块挂 .enter-item + inline animation-delay（错峰）。
+   backwards：延迟期保持首帧（隐藏），结束后释放 transform，按压反馈不受影响。
+   ============================================================ */
+.enter-run-a .enter-item { animation: enterRiseA 320ms cubic-bezier(.22,.68,.24,1.03) backwards; }
+.enter-run-b .enter-item { animation: enterRiseB 320ms cubic-bezier(.22,.68,.24,1.03) backwards; }
+@keyframes enterRiseA { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes enterRiseB { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+/* T4-7-3（R6-A 2026-11-19）：reduce-motion 动效降级——入场动画瞬时完成（无位移/淡入过程），
+   关闭动效仍可完整走完学习链路；页面级动画核查：home/starry-sky 已有降级，其余页面随此全局规则覆盖 */
+@media (prefers-reduced-motion: reduce) {
+  .enter-run-a .enter-item,
+  .enter-run-b .enter-item { animation-duration: 0.01ms; animation-delay: 0ms; }
+}

@@ -8,7 +8,7 @@
  * 检查项：
  *   1. manifest.json 合法且字段完整
  *   2. manifest 中每个文件存在、大小与 SHA-256 一致；磁盘文件与 manifest 完全对账
- *   3. 组件 JSON 可解析；组件目录数为 25
+ *   3. 组件 JSON 可解析；组件目录数符合该版本登记值（EXPECTED_COMPONENTS）
  *   4. usingComponents / 本地 require / WXSS @import 全部在快照内解析
  *   5. 无 ._* / .DS_Store / node_modules / miniprogram_npm 垃圾文件
  *   6. 无源仓库 AppID、云环境 ID、私钥、SecretKey/apiKey/令牌赋值、用户 openId 值
@@ -184,14 +184,19 @@ check('manifest.files 按路径排序', manifestPaths.every((p, i) => i === 0 ||
 const componentDirs = fs.readdirSync(path.join(target, 'components'), { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => d.name);
-check('组件目录数为 25', componentDirs.length === 25 && manifest.componentCount === 25, `实际 ${componentDirs.length}`);
+// 各版本组件目录数的独立期望值（不从 manifest 推导，避免自证）：
+// 1.11.5 / 1.11.6 = 25；1.11.8 = 24（2026-11-30 启动动画组件 brand-transition 全量撤除）
+const EXPECTED_COMPONENTS = { '1.11.5': 25, '1.11.6': 25, '1.11.8': 24 };
+const expectedComps = EXPECTED_COMPONENTS[manifest.version];
+check('组件目录数符合版本登记值', expectedComps !== undefined && componentDirs.length === expectedComps && manifest.componentCount === expectedComps,
+  `实际 ${componentDirs.length}，期望 ${expectedComps === undefined ? '未登记' : expectedComps}`);
 let compCount = 0;
 for (const d of componentDirs) {
   for (const ext of ['.js', '.json', '.wxml', '.wxss']) {
     if (fs.existsSync(path.join(target, 'components', d, `index${ext}`))) compCount += 1;
   }
 }
-check('每组件四件套齐全（js/json/wxml/wxss）', compCount === 100, `实际 ${compCount}/100`);
+check('每组件四件套齐全（js/json/wxml/wxss）', expectedComps !== undefined && compCount === expectedComps * 4, `实际 ${compCount}/${(expectedComps || 0) * 4}`);
 
 // ---------- 4. 依赖解析（快照内） ----------
 const snapshotFiles = new Set(codeDiskFiles);

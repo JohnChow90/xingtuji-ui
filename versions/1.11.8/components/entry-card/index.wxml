@@ -1,0 +1,13 @@
+<view class="ec ec-{{item.skin || 'mint'}} ec-{{item.state || 'normal'}}" hover-class="{{item.state === 'normal' && !item.url ? 'ec-press' : 'none'}}" aria-role="button" aria-label="{{item.title}}{{item.state === 'locked' ? '（未解锁）' : ''}}" aria-disabled="{{item.state !== 'normal'}}" bindtap="onTap">
+  <!-- SEO C1-2/C3：纯内容入口（item.url + normal）用真实 <navigator> 全覆盖承载导航（爬虫可从首页静态解析直达清单等内容页） -->
+  <navigator wx:if="{{item.url && item.state === 'normal'}}" class="ec-nav" url="{{item.url}}" hover-class="ec-press"></navigator>
+  <view wx:if="{{item.state === 'locked'}}" class="ec-lock" aria-hidden="true"><view class="lin-icon icon-lock"></view></view>
+  <view class="ec-art" aria-hidden="true">
+    <view wx:if="{{item.clay}}" class="ci ec-clay {{item.clay}}"></view>
+    <view wx:elif="{{item.icon}}" class="ci {{item.icon}}"></view>
+    <view wx:else class="ci ci-book"></view>
+  </view>
+  <text class="ec-title">{{item.title}}</text>
+  <text wx:if="{{item.sub}}" class="ec-sub">{{item.sub}}</text>
+  <text wx:if="{{item.chip}}" class="ec-chip">{{item.chip}}</text>
+</view>

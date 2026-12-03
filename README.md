@@ -2,7 +2,7 @@
 
 Versioned open-source UI components and original source code for the Xingtuji WeChat Mini Program.
 
-星图记（Xingtuji）微信小程序的 UI 组件库按版本归档的开源仓库。每个版本目录内包含该版本全部 25 个 UI 组件的**原始源码**（`.js / .json / .wxml / .wxss` 原样提取，不做美化、改写或压缩）、全局样式、以及组件依赖闭包中的宿主工具模块。
+星图记（Xingtuji）微信小程序的 UI 组件库按版本归档的开源仓库。每个版本目录内包含该版本全部 UI 组件的**原始源码**（`.js / .json / .wxml / .wxss` 原样提取，不做美化、改写或压缩；1.11.5 / 1.11.6 为 25 个组件，1.11.8 起为 24 个）、全局样式、以及组件依赖闭包中的宿主工具模块。
 
 ## 定位与边界
 
@@ -15,6 +15,7 @@ Versioned open-source UI components and original source code for the Xingtuji We
 
 | 版本 | 状态 | 源 ref | 构建标记 | 说明 |
 |---|---|---|---|---|
+| 1.11.8 | released | [`177dfee`](docs/VERSIONS.md) | `v-32688a6` | 移除启动动画组件 `brand-transition`，新增 `utils/gzip-json.js` |
 | 1.11.5 | released | [`4e85c27`](docs/VERSIONS.md) | `v-8f16fbf` | 首个完整 UI 组件快照 |
 | 1.11.6 | submitted | [`1bfacf0`](docs/VERSIONS.md) | `v-4b260fb` | 第二份完整快照；组件与样式内容与 1.11.5 相同 |
 
@@ -31,7 +32,7 @@ xingtuji-ui/
 ├── CONTRIBUTING.md
 ├── .github/workflows/verify.yml   # CI：逐版本跑验证脚本
 ├── docs/
-│   ├── COMPONENTS.md        # 25 个组件索引（依赖与业务标记）
+│   ├── COMPONENTS.md        # 组件索引（依赖与业务标记）
 │   ├── USAGE.md             # 如何复制到宿主小程序
 │   ├── VERSIONS.md          # 版本目录与来源追溯
 │   └── SECURITY.md
@@ -42,7 +43,8 @@ xingtuji-ui/
 └── versions/
     ├── index.json
     ├── 1.11.5/
-    └── 1.11.6/
+    ├── 1.11.6/
+    └── 1.11.8/
 ```
 
 ## 快速使用

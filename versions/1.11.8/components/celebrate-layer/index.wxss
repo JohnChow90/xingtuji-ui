@@ -1,0 +1,175 @@
+/* celebrate-layer：L1 完成庆祝动效层
+   颜色全部走主题 token（--ui-primary / --ui-gold / --ui-success 等），随 4 套主题自适应；
+   keyframes 与 app.wxss 同值，组件内保留兜底副本，保证组件作用域内一定可解析。 */
+
+/* 覆盖全屏的动效层：不挡点击（pointer-events:none），超出部分裁掉（彩带只向上喷） */
+.fx-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3; /* 高于庆祝弹窗卡片（页面侧卡片 z-index:2） */
+}
+
+/* ===== 满分徽 ci-trophy（仅满分档）：容器与 app.wxss .fx-l1-100 同值；E4 收编自 💯 emoji ===== */
+.fx-l1-100 {
+  position: absolute; left: 50%; top: 21%; width: 176rpx; height: 176rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 128rpx; line-height: 1;
+  background: #fff; z-index: 5; box-shadow: 0 20rpx 56rpx rgba(0,0,0,.18), 0 0 0 12rpx rgba(255,255,255,.45);
+  animation: fxHundredIn 500ms cubic-bezier(.22,.68,.24,1.03) 250ms both, fxHundredOut 600ms ease 4900ms both;
+}
+/* 奖杯字形：白圆内 120rpx（原 💯 字号 128rpx 的同观感缩放） */
+.fx-100-glyph { width: 120rpx; height: 120rpx; }
+
+/* ===== 卷曲小彩带（S 形/波浪形 SVG 曲线，mask 单色渲染随主题变色） ===== */
+.fx-side {
+  position: absolute;
+  bottom: 0;
+  width: 50%;
+  height: 100%;
+}
+.fx-side.l { left: 0; }
+.fx-side.r { right: 0; transform: scaleX(-1); } /* 右侧镜像复用同一套向上轨迹 */
+
+/* 起爆亮光：代替筒口，让彩带「从下角喷出来」有出处（与 app.wxss .fx-l1-flash 动画同值） */
+.fx-side .fx-l1-flash {
+  position: absolute;
+  left: 16%;
+  bottom: 150rpx;
+  width: 68rpx;
+  height: 68rpx;
+  margin-left: -34rpx;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, var(--ui-gold) 40%, transparent 72%);
+  animation: fxSideFlash 2000ms ease-out both;
+}
+
+/* 单条彩带：尺寸/起点/轨迹名/错峰延迟由 wxml 内联 style 给出 */
+.fx-curl {
+  position: absolute;
+  opacity: 0;
+  background-color: var(--ui-primary);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+/* 三种 S 形/波浪形曲线（viewBox 0 0 24 24，stroke 3.4，round 端点） */
+.fx-curl.m0 {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2019c2.4-.6%202.2-6.4%205-6.4s2.8%206%205.4%204.8S20.4%2012%2020.4%2012%22%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2019c2.4-.6%202.2-6.4%205-6.4s2.8%206%205.4%204.8S20.4%2012%2020.4%2012%22%2F%3E%3C%2Fsvg%3E");
+}
+.fx-curl.m1 {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%2017c3.6-.2%202.4-7%206.2-7s3%206.6%207%205.2%22%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%2017c3.6-.2%202.4-7%206.2-7s3%206.6%207%205.2%22%2F%3E%3C%2Fsvg%3E");
+}
+.fx-curl.m2 {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3.6%2010.6C4.2%207.2%209%207.6%2010%2010.6s6.4%202%206.6-1.6%22%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3.6%2010.6C4.2%207.2%209%207.6%2010%2010.6s6.4%202%206.6-1.6%22%2F%3E%3C%2Fsvg%3E");
+}
+/* 主题色槽（对应 index.js CURL_COLORS） */
+.fx-curl.c0 { background-color: var(--ui-primary); }
+.fx-curl.c1 { background-color: var(--ui-gold); }
+.fx-curl.c2 { background-color: var(--ui-success); }
+.fx-curl.c3 { background-color: var(--ui-sky); }
+.fx-curl.c4 { background-color: var(--ui-danger); }
+.fx-curl.c5 { background-color: var(--ui-primary-strong); }
+
+/* 与 app.wxss .fx-l1-curl 同值：时长/缓动由类给，轨迹名/延迟由内联给 */
+.fx-l1-curl {
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(.16, .62, .3, 1);
+  animation-fill-mode: both;
+}
+
+/* ===== 烟花（仅满分档）：1250ms × 4 波 = 5s ===== */
+.fx-fw {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+.fx-fw-trail {
+  position: absolute;
+  left: -3rpx;
+  top: -48rpx;
+  width: 6rpx;
+  height: 52rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--ui-gold));
+}
+.fx-fw-core {
+  position: absolute;
+  left: -46rpx;
+  top: -46rpx;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, var(--ui-gold) 38%, transparent 70%);
+}
+/* T4-6 R1：上升光点由圆形 → 五角小星（mask-image 五角星，同彩带 mask 单色模式）；
+   尺寸 14×14rpx / 动画 fx-l1-spark 1250ms×4 波 / 色槽 s0-s3 全部不变。去掉 border-radius:50% */
+.fx-fw-spark {
+  position: absolute;
+  left: -7rpx;
+  top: -7rpx;
+  width: 14rpx;
+  height: 14rpx;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.6l2.62%205.9%206.46.6-4.86%204.3%201.45%206.32L12%2017.2%206.33%2020.2l1.45-6.32L3%209.56l6.46-.6L12%202.6z%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.6l2.62%205.9%206.46.6-4.86%204.3%201.45%206.32L12%2017.2%206.33%2020.2l1.45-6.32L3%209.56l6.46-.6L12%202.6z%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E");
+}
+.fx-fw-spark.s0 { background-color: var(--ui-gold); }
+.fx-fw-spark.s1 { background-color: var(--ui-primary); }
+.fx-fw-spark.s2 { background-color: var(--ui-success); }
+.fx-fw-spark.s3 { background-color: var(--ui-skin-gold); }
+
+/* 与 app.wxss 同值：光点/光尾 1250ms × 4 波，中心闪光 fx-l1-core 直接给完整动画 */
+.fx-l1-spark {
+  animation-duration: 1250ms;
+  animation-iteration-count: 4;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+.fx-l1-core { animation: fwCore 1250ms ease-out 4 both; }
+
+/* ===== keyframes 兜底副本（与 app.wxss 同值） ===== */
+@keyframes fxSideFlash {
+  0%,3%{opacity:0;transform:scale(.3)} 8%{opacity:.95;transform:scale(1.35)}
+  15%{opacity:.7;transform:scale(1)} 26%{opacity:0;transform:scale(.75)} 100%{opacity:0}
+}
+@keyframes fxCurl1 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(-28rpx,-600rpx) rotate(220deg)} 100%{opacity:0;transform:translate(-92rpx,-784rpx) rotate(560deg)} }
+@keyframes fxCurl2 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(68rpx,-536rpx) rotate(-200deg)} 100%{opacity:0;transform:translate(192rpx,-692rpx) rotate(-520deg)} }
+@keyframes fxCurl3 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(-116rpx,-660rpx) rotate(240deg)} 100%{opacity:0;transform:translate(-264rpx,-856rpx) rotate(600deg)} }
+@keyframes fxCurl4 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(128rpx,-620rpx) rotate(-230deg)} 100%{opacity:0;transform:translate(300rpx,-808rpx) rotate(-580deg)} }
+@keyframes fxCurl5 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(-4rpx,-712rpx) rotate(260deg)} 100%{opacity:0;transform:translate(-28rpx,-940rpx) rotate(640deg)} }
+@keyframes fxCurl6 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(96rpx,-680rpx) rotate(-250deg)} 100%{opacity:0;transform:translate(216rpx,-892rpx) rotate(-620deg)} }
+@keyframes fxCurl7 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(-76rpx,-464rpx) rotate(200deg)} 100%{opacity:0;transform:translate(-192rpx,-584rpx) rotate(520deg)} }
+@keyframes fxCurl8 { 0%{opacity:0;transform:translate(0,0) rotate(0)} 8%{opacity:1} 45%{opacity:1;transform:translate(44rpx,-500rpx) rotate(-210deg)} 100%{opacity:0;transform:translate(104rpx,-644rpx) rotate(-540deg)} }
+@keyframes fxHundredIn {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-14deg)}
+  62%{opacity:1;transform:translate(-50%,-50%) scale(1.14) rotate(4deg)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+}
+@keyframes fxHundredOut { 0%{opacity:1;transform:translate(-50%,-50%) scale(1)} 100%{opacity:0;transform:translate(-50%,-58%) scale(1.06)} }
+@keyframes fwRise { 0%{opacity:0;transform:translateY(76rpx) scaleY(.35)} 14%{opacity:1} 56%{opacity:0;transform:translateY(-8rpx) scaleY(1)} 100%{opacity:0;transform:translateY(-8rpx) scaleY(1)} }
+@keyframes fwCore { 0%{opacity:0;transform:scale(.35)} 10%{opacity:1;transform:scale(.9)} 56%{opacity:0;transform:scale(1.6)} 100%{opacity:0;transform:scale(1.6)} }
+@keyframes fwSpark1 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(0,-172rpx) scale(.35)} 100%{opacity:0;transform:translate(0,-172rpx) scale(.35)} }
+@keyframes fwSpark2 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(-116rpx,-116rpx) scale(.35)} 100%{opacity:0;transform:translate(-116rpx,-116rpx) scale(.35)} }
+@keyframes fwSpark3 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(116rpx,-116rpx) scale(.35)} 100%{opacity:0;transform:translate(116rpx,-116rpx) scale(.35)} }
+@keyframes fwSpark4 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(-168rpx,-28rpx) scale(.35)} 100%{opacity:0;transform:translate(-168rpx,-28rpx) scale(.35)} }
+@keyframes fwSpark5 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(168rpx,-28rpx) scale(.35)} 100%{opacity:0;transform:translate(168rpx,-28rpx) scale(.35)} }
+@keyframes fwSpark6 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(-68rpx,-156rpx) scale(.35)} 100%{opacity:0;transform:translate(-68rpx,-156rpx) scale(.35)} }
+@keyframes fwSpark7 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(68rpx,-156rpx) scale(.35)} 100%{opacity:0;transform:translate(68rpx,-156rpx) scale(.35)} }
+@keyframes fwSpark8 { 0%{opacity:0;transform:translate(0,0) scale(.5)} 6%{opacity:1;transform:translate(0,0) scale(1)} 56%{opacity:0;transform:translate(0,-84rpx) scale(.35)} 100%{opacity:0;transform:translate(0,-84rpx) scale(.35)} }

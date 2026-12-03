@@ -1,0 +1,22 @@
+/* app-button — 颜色/尺寸全部取自 --ui-* token（T4-1-1），禁硬编码 */
+/* B3（2026-11-23）：max-width:100% 全站防呆——内层不超出宿主，避免窄屏下原生 button 默认宽度撑出屏幕 */
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:8rpx;border:none;padding:0 32rpx;border-radius:var(--ui-radius-md);font-weight:600;font-family:inherit;line-height:1;transition:transform var(--ui-dur-fast) var(--ui-ease);box-sizing:border-box;max-width:100%;}
+.ub-block{display:flex;width:100%;}
+.ub-lg{min-height:96rpx;font-size:32rpx;}
+.ub-md{min-height:88rpx;font-size:28rpx;}
+.ub-sm{min-height:72rpx;font-size:26rpx;padding:0 24rpx;}
+/* 类型：primary 暖橙底白字（2026-11-17 平野口径更新）；danger 白字；text 无底 */
+.ub-primary{background:var(--ui-primary);color:#FFFFFF;}
+.ub-secondary{background:var(--ui-surface);color:var(--ui-text);border:1.5px solid var(--ui-border-strong);}
+.ub-danger{background:var(--ui-danger);color:#FFFFFF;}
+/* gold：星光黄底墨字（hero/欢迎卡，硬规则2 黄底墨字 10.45:1） */
+.ub-gold{background:var(--ui-gold);color:var(--ui-gold-ink);}
+.ub-text{background:transparent;color:var(--ui-primary);padding-left:16rpx;padding-right:16rpx;}
+/* 按压态（M2：缩放 0.97 + 亮度 -4%） */
+.ub-press{transform:scale(0.97);filter:brightness(0.96);}
+/* 禁用态 */
+.is-disabled{background:var(--ui-disabled-bg) !important;color:var(--ui-disabled-text) !important;border-color:transparent !important;}
+/* 加载态 spinner（SVG mask 复用 .lin-icon 体系之外的自绘环） */
+.ub-spinner{width:28rpx;height:28rpx;border-radius:50%;border:4rpx solid currentColor;border-top-color:transparent;animation:ub-spin 1s linear infinite;flex-shrink:0;}
+@keyframes ub-spin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion: reduce){.ub-press{transform:none;}.ub-spinner{animation-duration:1.6s;}}

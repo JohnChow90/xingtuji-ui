@@ -1,0 +1,11 @@
+<view class="fp fp-{{fb.type || 'hint'}}" aria-role="alert" aria-label="{{fb.title}}">
+  <view class="fp-head">
+    <view wx:if="{{fb.type === 'loading'}}" class="fp-spinner" aria-hidden="true"></view>
+    <view wx:else class="{{fb.type === 'correct' ? 'lin-icon icon-check' : (fb.type === 'wrong' ? 'lin-icon icon-close' : 'ci ci-alert')}}" aria-hidden="true"></view>
+    <text class="fp-title">{{fb.title}}</text>
+  </view>
+  <!-- T4-3 T2-0：可选 rich-text 分支（fb.rendered 存在时渲染带拼音的解析；不传时行为与原一致） -->
+  <rich-text wx:if="{{fb.rendered}}" class="fp-text fp-rich" nodes="{{fb.rendered}}"></rich-text>
+  <text wx:elif="{{fb.text}}" class="fp-text">{{fb.text}}</text>
+  <app-button wx:if="{{fb.type === 'wrong' && fb.retryText}}" size="sm" type="secondary" block class="fp-retry" bind:tap="onRetry">{{fb.retryText}}</app-button>
+</view>

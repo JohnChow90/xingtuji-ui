@@ -1,8 +1,8 @@
 # COMPONENTS — 组件索引
 
-共 25 个组件、100 个原始组件文件（每组件 js/json/wxml/wxss 四件套）。文件清单与校验和见各版本 `manifest.json`。
+1.11.5 / 1.11.6 共 25 个组件（100 个原始组件文件）；**1.11.8 起为 24 个**（移除启动动画组件 `brand-transition`，其余组件不变）。每组件 js/json/wxml/wxss 四件套。文件清单与校验和见各版本 `manifest.json`。
 
-**业务依赖组件**（5 个）依赖宿主小程序的 `utils` / CloudBase / 业务状态，不能宣称零配置可移植：`add-tip`、`checklist-entry`、`paywall`、`practice-level`、`share-sheet`。其余 20 个组件在提供全局样式（可选）后可独立使用。
+**业务依赖组件**（5 个）依赖宿主小程序的 `utils` / CloudBase / 业务状态，不能宣称零配置可移植：`add-tip`、`checklist-entry`、`paywall`、`practice-level`、`share-sheet`。其余组件在提供全局样式（可选）后可独立使用（1.11.6 为 20 个，1.11.8 为 19 个）。
 
 | 组件 | 说明 | 本地 require 依赖 | usingComponents | 业务依赖 |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@
 | adv-entry | 高级探索窄条卡（飞花令/成语接龙折叠区入口） | — | — | 否 |
 | app-button | 主/次/危险/文字按钮（四态） | — | — | 否 |
 | bottom-sheet | 底部面板 | — | — | 否 |
-| brand-transition | UI 焕新过渡动效（去 Logo 版） | — | — | 否 |
+| brand-transition | UI 焕新过渡动效（去 Logo 版）— **1.11.8 起移除**，仅存在于 1.11.5 / 1.11.6 | — | — | 否 |
 | celebrate-layer | 完成庆祝动效层（内联 SVG 礼花） | — | — | 否 |
 | checklist-entry | 课标必背清单入口卡片 | `utils/checklist-repository.js`、`utils/poetstar-core.js` | — | **是** |
 | empty-state | 空态/断网/错误占位 | — | app-button | 否 |

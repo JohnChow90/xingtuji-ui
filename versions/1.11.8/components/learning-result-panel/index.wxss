@@ -1,0 +1,108 @@
+/**
+ * learning-result-panel — 完成页统一结果面板样式（T4-4 R1 v2 token 化）
+ *
+ * 原为「功能可用样式」（15 处硬编码色值）；本轮按 ui-v2-tokens 全量替换：
+ *   卡 --ui-surface/--ui-radius-lg/--ui-shadow-light；结果图标 --ui-primary、分数 --ui-text；
+ *   掌握块金色浅底（--ui-skin-gold）+ --ui-text/--ui-text-2；下一步卡 --ui-surface-2/--ui-border。
+ *   正文对比度 ≥4.5:1（--ui-text/#1D1A2B 在 --ui-surface/#FFFDF8 上实测 ≈16:1）。
+ */
+.lrp {
+  margin: 24rpx 0;
+  padding: var(--ui-space-xxl);
+  background: var(--ui-surface);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-light);
+}
+
+/* 结果行：图标 + 文字 + 颜色三重反馈 */
+.lrp-result {
+  display: flex;
+  align-items: center;
+}
+/* T4-6 R1：原装饰星字符换五角星黏土 icon（ci-star-simple，44rpx 对齐原字号）；固定色，用 .lrp-icon 调尺寸 */
+.lrp-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 16rpx;
+}
+.lrp-score {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--ui-text);
+}
+
+/* 掌握变化：金色浅底（--ui-skin-gold 系）+ --ui-text 系文字 */
+.lrp-mastery {
+  margin-top: 20rpx;
+  padding: 20rpx 24rpx;
+  background: var(--ui-skin-gold);
+  border-radius: var(--ui-radius-sm);
+  font-size: 28rpx;
+  color: var(--ui-text);
+  line-height: 1.6;
+}
+.lrp-review-next {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 26rpx;
+  color: var(--ui-text-2);
+}
+
+/* 下一步 */
+.lrp-next {
+  margin-top: 28rpx;
+}
+.lrp-next-label {
+  font-size: 24rpx;
+  color: var(--ui-text-3);
+  margin-bottom: 12rpx;
+}
+.lrp-next-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 28rpx;
+  background: var(--ui-surface-2);
+  border: 2rpx solid var(--ui-border);
+  border-radius: 20rpx;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.lrp-next-card-hover {
+  background: var(--ui-skin-coral);
+}
+.lrp-next-main {
+  display: flex;
+  flex-direction: column;
+}
+.lrp-next-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ui-text);
+}
+.lrp-next-sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--ui-text-3);
+}
+.lrp-next-arrow {
+  font-size: 40rpx;
+  color: var(--ui-primary);
+  margin-left: 16rpx;
+}
+
+/* 回首页：次级描边按钮，热区 ≥88rpx（--ui-hit） */
+.lrp-home-btn {
+  margin-top: 24rpx;
+  background: transparent;
+  border: 2rpx solid var(--ui-border-strong);
+  color: var(--ui-text-2);
+  font-size: 28rpx;
+  border-radius: 999rpx;
+  line-height: var(--ui-hit);
+  min-height: 44px;
+  width: 100%;
+}
+.lrp-home-btn::after {
+  border: none;
+}

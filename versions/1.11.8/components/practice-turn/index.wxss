@@ -1,0 +1,18 @@
+/* practice-turn 组件样式（P2-1-D 全 token 化：默认蓝已全部清除） */
+.pt-root { padding: 20rpx 24rpx; background: var(--ui-surface-2); border-radius: var(--radius-md); }
+.pt-row { display: flex; justify-content: space-between; align-items: center; }
+.pt-round { font-size: 26rpx; color: var(--ui-text-2); }
+.pt-turn { font-size: 26rpx; color: var(--ui-text-2); }
+.pt-turn-name { color: var(--ui-primary-strong); font-weight: 600; }
+.pt-pass-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16rpx; }
+.pt-pass-count { font-size: 24rpx; color: var(--ui-text-3); }
+.pt-pass-num { color: var(--ui-primary-strong); font-weight: 600; }
+.pt-pass-num.is-out { color: var(--ui-danger); }
+.pt-pass-btn {
+  background: var(--ui-skin-coral); color: var(--ui-primary-strong); font-size: 24rpx;
+  border: 2rpx solid var(--ui-primary); border-radius: var(--radius-full); padding: 0 24rpx; line-height: 2.2;
+}
+.pt-pass-btn.is-disabled { color: var(--ui-text-3); border-color: var(--ui-border); background: var(--ui-surface); }
+.pt-supply { margin-top: 16rpx; padding: 20rpx; border-radius: var(--radius-sm); background: var(--ui-skin-coral); }
+.pt-supply-title { font-size: 24rpx; color: var(--ui-primary-strong); margin-bottom: 6rpx; }
+.pt-supply-body { font-size: 30rpx; color: var(--ui-text); }

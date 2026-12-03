@@ -458,7 +458,7 @@ const readme = `# 星图记 UI 组件快照 · v${version}
 
 - \`app.wxss\` — 全局样式（CSS 变量与基础底座），通过 \`@import\` 引入 \`styles/\` 下的样式源文件
 - \`styles/\` — 设计 token、黏土图标、主题样式源文件
-- \`components/\` — 25 个 UI 组件原始源码（js/json/wxml/wxss 原样提取）
+- \`components/\` — ${componentDirs.length} 个 UI 组件原始源码（js/json/wxml/wxss 原样提取）
 - \`utils/\` — 组件依赖闭包中的宿主工具模块（业务依赖组件需要）
 - \`data/\` — 组件依赖闭包中的数据模块
 
